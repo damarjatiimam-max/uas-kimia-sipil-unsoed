@@ -774,6 +774,59 @@ html, body {
   .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
 }
 
+/* Cheat Sheet Fundamental Boxes */
+.a4-fund-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8mm;
+  margin-top: 1.5mm;
+  padding-top: 1.5mm;
+  border-top: 0.7px solid #94a3b8;
+  flex-shrink: 0;
+}
+.a4-fbox {
+  border: 0.7px solid #64748b;
+  border-radius: 1.2mm;
+  padding: 1.2mm 1.5mm;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: var(--cs-fbox-pt, 5.8pt);
+  line-height: 1.15;
+}
+.a4-fbox-title {
+  font-weight: 800;
+  font-size: calc(var(--cs-fbox-pt, 5.8pt) + 0.3pt);
+  color: #0f172a;
+  border-bottom: 0.5px solid #cbd5e1;
+  padding-bottom: 0.5mm;
+  margin-bottom: 0.7mm;
+  letter-spacing: 0.01em;
+}
+.a4-fbox-line {
+  margin-bottom: 0.45mm;
+}
+.a4-fbox-line:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .a4-fund-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .a4-fbox {
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 8px 10px;
+  }
+  .a4-fbox-title {
+    font-size: 12.5px;
+    margin-bottom: 4px;
+    padding-bottom: 3px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1270,6 +1323,7 @@ html, body {
                 <span>R = 0,08206 L·atm/mol·K · F = 96.485 C/mol · 298 K: 0,0592/n</span>
               </div>
               <div class="a4-cols" id="cs-cols-1"></div>
+              <div class="a4-fund-grid" id="cs-fund-1"></div>
             </div>
             <div class="a4-sheet" id="cs-page-2">
               <div class="a4-head">
@@ -1277,6 +1331,7 @@ html, body {
                 <span>E°sel = E°kat - E°an · ΔG° = -nFE° · x = k√t · v = Ki/ne</span>
               </div>
               <div class="a4-cols" id="cs-cols-2"></div>
+              <div class="a4-fund-grid" id="cs-fund-2"></div>
             </div>
           </div>
         </div>
@@ -8726,110 +8781,174 @@ window.EPISODES_DATA = [
 // 100 Direct Q&A Items for A4 Bolak-Balik Cheat Sheet (CPMK 1: 38, CPMK 2: 37, CPMK 3: 25)
 window.CHEATSHEET_ITEMS = [
   // ==================== CPMK 1: KESETIMBANGAN KIMIA (1–38) ====================
-  { id: 1, cpmk: 1, core: true, tag: "Dinamis", q: "Ciri utama kesetimbangan dinamis?", a: "$v_{\\text{maju}} = v_{\\text{balik}} > 0$, perubahan makroskopis $=0$, komposisi tetap." },
+  { id: 1, cpmk: 1, core: true, tag: "Dinamis", q: "Ciri utama kesetimbangan dinamis?", a: "$v_{\\text{maju}} = v_{\\text{balik}} \gt  0$, perubahan makroskopis $=0$, komposisi tetap." },
   { id: 2, cpmk: 1, core: false, tag: "Syarat", q: "Syarat sistem mencapai kesetimbangan?", a: "Sistem tertutup (tak ada materi keluar-masuk) dan suhu $T$ dijaga tetap." },
   { id: 3, cpmk: 1, core: false, tag: "Konsentrasi", q: "Apakah $[\\text{reaktan}] = [\\text{produk}]$ saat setimbang?", a: "Tidak harus sama; yang sama adalah laju maju dan laju balik." },
   { id: 4, cpmk: 1, core: false, tag: "Arah Awal", q: "Kesetimbangan dapat dicapai dari sisi mana?", a: "Dari reaktan murni, produk murni, atau campurannya pada $T$ sama." },
   { id: 5, cpmk: 1, core: false, tag: "Homogen", q: "Contoh kesetimbangan homogen?", a: "Semua spesi 1 fase: $\\text{N}_2\\text{O}_4(g)\\rightleftharpoons 2\\text{NO}_2(g)$ atau ionisasi asam $(aq)$." },
-  { id: 6, cpmk: 1, core: true, tag: "Heterogen", q: "Ekspresi $K_p$ kalsinasi $\\text{CaCO}_3(s)\\rightleftharpoons\\text{CaO}(s)+\\text{CO}_2(g)$?", a: "Padatan murni aktivitas $=1 \\Rightarrow$ **$K_p = P_{\\text{CO}_2}$**." },
+  { id: 6, cpmk: 1, core: true, tag: "Heterogen", q: "Ekspresi $K_p$ kalsinasi $\\text{CaCO}_3(s)\\rightleftharpoons\\text{CaO}(s)+\\text{CO}_2(g)$?", a: "Padatan murni aktivitas $=1 \\Rightarrow$ <b>$K_p = P_{\\text{CO}_2}$</b>." },
   { id: 7, cpmk: 1, core: false, tag: "Fase K", q: "Spesi apa saja yang masuk ekspresi $K_c$?", a: "Hanya gas $(g)$ dan zat terlarut $(aq)$; padatan $(s)$ dan cairan murni $(l)$ tidak." },
   { id: 8, cpmk: 1, core: false, tag: "Ekspresi Kc", q: "Tuliskan $K_c$ untuk $\\text{HF}(aq)+\\text{H}_2\\text{O}(l)\\rightleftharpoons\\text{H}_3\\text{O}^++\\text{F}^-$!", a: "$K_c = \\frac{[\\text{H}_3\\text{O}^+][\\text{F}^-]}{[\\text{HF}]}$ ($\\text{H}_2\\text{O}(l)$ diabaikan)." },
   { id: 9, cpmk: 1, core: false, tag: "Ekspresi Kp", q: "Tuliskan $K_p$ untuk $2\\text{NO}(g)+\\text{O}_2(g)\\rightleftharpoons 2\\text{NO}_2(g)$!", a: "$K_p = \\frac{P_{\\text{NO}_2}^2}{P_{\\text{NO}}^2 \\cdot P_{\\text{O}_2}}$." },
   { id: 10, cpmk: 1, core: false, tag: "Disosiasi", q: "Rumus derajat disosiasi $\\alpha$?", a: "$\\alpha = \\frac{\\text{mol terurai}}{\\text{mol mula-mula}}$ ($0\\le\\alpha\\le 1$; $\\alpha=0{,}25$ berarti $25\\%$ terurai)." },
-  { id: 11, cpmk: 1, core: true, tag: "Hitung α", q: "$\\text{N}_2\\text{O}_4\\rightleftharpoons 2\\text{NO}_2$: mol setimbang $3:2$. Hitung $\\alpha$!", a: "Misal $3a:2a$; terurai $=a$, awal $=3a+a=4a \\Rightarrow \\alpha = a/4a =$ **0,25**." },
-  { id: 12, cpmk: 1, core: false, tag: "Hitung α", q: "$2\\text{HI}\\rightleftharpoons\\text{H}_2+\\text{I}_2$: awal $0{,}8\\text{ M}$, setimbang $\\text{I}_2=0{,}0884\\text{ M}$. $\\alpha$?", a: "HI terurai $=2(0{,}0884)=0{,}1768\\text{ M} \\Rightarrow \\alpha = 0{,}1768/0{,}8 =$ **0,221**." },
+  { id: 11, cpmk: 1, core: true, tag: "Hitung α", q: "$\\text{N}_2\\text{O}_4\\rightleftharpoons 2\\text{NO}_2$: mol setimbang $3:2$. Hitung $\\alpha$!", a: "Misal $3a:2a$; terurai $=a$, awal $=3a+a=4a \\Rightarrow \\alpha = a/4a =$ <b>0,25</b>." },
+  { id: 12, cpmk: 1, core: false, tag: "Hitung α", q: "$2\\text{HI}\\rightleftharpoons\\text{H}_2+\\text{I}_2$: awal $0{,}8\\text{ M}$, setimbang $\\text{I}_2=0{,}0884\\text{ M}$. $\\alpha$?", a: "HI terurai $=2(0{,}0884)=0{,}1768\\text{ M} \\Rightarrow \\alpha = 0{,}1768/0{,}8 =$ <b>0,221</b>." },
   { id: 13, cpmk: 1, core: false, tag: "Tekanan", q: "Hubungan tekanan parsial $P_i$ dan fraksi mol $y_i$?", a: "$P_i = y_i P_{\\text{tot}} = (n_i / n_{\\text{tot}}) P_{\\text{tot}}$; $P_{\\text{tot}} = \\sum P_i$." },
-  { id: 14, cpmk: 1, core: true, tag: "Kp vs Kc", q: "$\\text{CO}+\\text{Cl}_2\\rightleftharpoons\\text{COCl}_2$ pada $74^\\circ\\text{C}$ ($347{,}15\\text{ K}$), $K_c=216{,}05$. $K_p$?", a: "$\\Delta n=1-2=-1 \\Rightarrow K_p = 216{,}05/(0{,}08206\\times 347{,}15) =$ **7,58**." },
+  { id: 14, cpmk: 1, core: true, tag: "Kp vs Kc", q: "$\\text{CO}+\\text{Cl}_2\\rightleftharpoons\\text{COCl}_2$ pada $74^\\circ\\text{C}$ ($347{,}15\\text{ K}$), $K_c=216{,}05$. $K_p$?", a: "$\\Delta n=1-2=-1 \\Rightarrow K_p = 216{,}05/(0{,}08206\\times 347{,}15) =$ <b>7,58</b>." },
   { id: 15, cpmk: 1, core: false, tag: "Kp vs Kc", q: "Kapan nilai $K_p = K_c$?", a: "Saat $\\Delta n_{\\text{gas}} = 0$ (contoh: $2\\text{HI}(g)\\rightleftharpoons\\text{H}_2(g)+\\text{I}_2(g)$)." },
   { id: 16, cpmk: 1, core: false, tag: "Kp vs Kc", q: "Untuk $\\text{N}_2(g)+3\\text{H}_2(g)\\rightleftharpoons 2\\text{NH}_3(g)$, hubungan $K_p$ & $K_c$?", a: "$\\Delta n = 2-4 = -2 \\Rightarrow K_p = K_c(RT)^{-2}$." },
   { id: 17, cpmk: 1, core: false, tag: "Makna K", q: "Arti $K \\gg 1$ vs $K \\ll 1$?", a: "$K \\gg 1$: produk lebih disukai; $K \\ll 1$: reaktan lebih disukai." },
   { id: 18, cpmk: 1, core: false, tag: "Balik K", q: "Jika reaksi berkonstanta $K$ dibalik arahnya, $K_{\\text{baru}}$?", a: "$K_{\\text{baru}} = 1/K$." },
   { id: 19, cpmk: 1, core: false, tag: "Kali K", q: "Jika semua koefisien reaksi dikali $n$, $K_{\\text{baru}}$?", a: "$K_{\\text{baru}} = K^n$ (jika dibagi $2$, $K_{\\text{baru}} = \\sqrt{K}$)." },
-  { id: 20, cpmk: 1, core: true, tag: "Ubah K", q: "$\\text{N}_2\\text{O}_4\\rightleftharpoons 2\\text{NO}_2$ ($K=4{,}63\\times 10^{-3}$). Hitung $K$ untuk $\\text{NO}_2\\rightleftharpoons\\frac{1}{2}\\text{N}_2\\text{O}_4$!", a: "Dibalik & bagi 2: $K_{\\text{baru}} = 1/\\sqrt{4{,}63\\times 10^{-3}} =$ **14,7**." },
-  { id: 21, cpmk: 1, core: true, tag: "Total K", q: "$\\text{N}_2+\\text{O}_2\\rightleftharpoons 2\\text{NO}$ ($K_1=4{,}3\\times 10^{-25}$), $2\\text{NO}+\\text{O}_2\\rightleftharpoons 2\\text{NO}_2$ ($K_2=6{,}4\\times 10^9$). $K_{\\text{tot}}$?", a: "Dijumlahkan: $K_{\\text{tot}} = K_1 \\times K_2 = (4{,}3\\times 10^{-25})(6{,}4\\times 10^9) =$ **$2{,}75\\times 10^{-15}$**." },
-  { id: 22, cpmk: 1, core: false, tag: "Kuosien Q", q: "Aturan arah reaksi dari $Q$ vs $K$?", a: "$Q<K$: ke kanan; $Q=K$: setimbang; $Q>K$: ke kiri." },
-  { id: 23, cpmk: 1, core: true, tag: "Hitung Q", q: "$\\text{CH}_4+2\\text{H}_2\\text{S}\\rightleftharpoons\\text{CS}_2+4\\text{H}_2$ ($K_c=0{,}036$). $[\\text{CH}_4]=[\\text{CS}_2]=4\\text{ M}$, $[\\text{H}_2\\text{S}]=[\\text{H}_2]=8\\text{ M}$. Arah?", a: "$Q_c = \\frac{4\\times 8^4}{4\\times 8^2} = 64 > K_c \\Rightarrow$ **ke kiri**." },
-  { id: 24, cpmk: 1, core: true, tag: "MRS HI", q: "$4\\text{ mol HI}$ dalam $5\\text{ L}$, setimbang $0{,}442\\text{ mol I}_2$ ($2\\text{HI}\\rightleftharpoons\\text{H}_2+\\text{I}_2$). $K_c$?", a: "$[\\text{I}_2]=0{,}0884\\text{ M}$, $[\\text{HI}]=0{,}8-2(0{,}0884)=0{,}6232\\text{ M} \\Rightarrow K_c = (0{,}0884/0{,}6232)^2 =$ **0,0201**." },
-  { id: 25, cpmk: 1, core: true, tag: "MRS HF", q: "$\\text{H}_2+\\text{F}_2\\rightleftharpoons 2\\text{HF}$ ($K_c=115$). Awal semua $2{,}0\\text{ M}$. $[\\text{HF}]_{\\text{eq}}$?", a: "$\\frac{2+2x}{2-x}=\\sqrt{115}=10{,}724 \\Rightarrow x=1{,}528 \\Rightarrow [\\text{HF}]=2+2(1{,}528)=$ **5,06 M**." },
-  { id: 26, cpmk: 1, core: false, tag: "MRS Kuadrat", q: "$\\text{Br}_2\\rightleftharpoons 2\\text{Br}$ ($K_c=1{,}1\\times 10^{-3}$). Awal $[\\text{Br}_2]=0{,}063$, $[\\text{Br}]=0{,}012$. Pilih akar $x$?", a: "$Q_c=2{,}29\\times 10^{-3}>K_c$ (ke kiri). Pilih akar $x=0{,}001779\\text{ M}$ agar $[\\text{Br}]>0$." },
-  { id: 27, cpmk: 1, core: true, tag: "Padatan", q: "$\\text{C}(s)+\\text{H}_2\\text{O}(g)\\rightleftharpoons\\text{CO}(g)+\\text{H}_2(g)$: jika $\\text{C}(s)$ ditambah, $[\\text{CO}]$?", a: "**Tetap**, karena padatan murni aktivitas $=1$ (selama $\\text{C}(s)$ sudah ada)." },
-  { id: 28, cpmk: 1, core: false, tag: "Ambil CO", q: "Pada reaksi no. 27, jika $\\text{CO}(g)$ diambil dari wadah, arah geser?", a: "$Q$ mengecil ($Q<K$) $\\Rightarrow$ **bergeser ke kanan**, $[\\text{H}_2\\text{O}]$ berkurang." },
-  { id: 29, cpmk: 1, core: true, tag: "Kompresi", q: "Saat volume diperkecil ($T$ tetap), $2\\text{PbS}(s)+3\\text{O}_2(g)\\rightleftharpoons 2\\text{PbO}(s)+2\\text{SO}_2(g)$ geser?", a: "3 mol gas $\\to$ 2 mol gas $\\Rightarrow$ **ke kanan** (ke mol gas lebih sedikit)." },
-  { id: 30, cpmk: 1, core: false, tag: "Kompresi", q: "Jika $\\Delta n_{\\text{gas}}=0$ (misal $\\text{H}_2+\\text{CO}_2\\rightleftharpoons\\text{H}_2\\text{O}+\\text{CO}$) dikompresi?", a: "**Tidak bergeser** (jumlah mol gas kedua ruas sama)." },
-  { id: 31, cpmk: 1, core: true, tag: "Gas Inert", q: "Tambah gas inert (Ar) pada **volume & $T$ tetap**?", a: "$P_{\\text{tot}}$ naik, $P_{\\text{parsial}}$ gas reaktif tetap $\\Rightarrow Q$ tetap, **tidak bergeser**." },
-  { id: 32, cpmk: 1, core: false, tag: "Gas Inert", q: "Tambah gas inert pada **tekanan total & $T$ tetap**?", a: "$V$ membesar, $P_{\\text{parsial}}$ turun $\\Rightarrow$ **bergeser ke sisi mol gas lebih banyak**." },
-  { id: 33, cpmk: 1, core: false, tag: "Suhu Endo", q: "Reaksi endotermik ($\\Delta H>0$) jika suhu dinaikkan?", a: "Bergeser **ke kanan** dan nilai **$K$ meningkat**." },
-  { id: 34, cpmk: 1, core: true, tag: "Suhu+Kat", q: "$\\text{N}_2+3\\text{H}_2\\rightleftharpoons 2\\text{NH}_3$ ($\\Delta H<0$): suhu naik + katalis Fe?", a: "$\\Delta H<0 \\Rightarrow$ **$K$ menurun** (geser kiri); katalis hanya **mempercepat setimbang**." },
-  { id: 35, cpmk: 1, core: false, tag: "Katalis", q: "Pengaruh katalis terhadap nilai $K$ dan komposisi setimbang?", a: "**$K$ dan komposisi tetap**; katalis hanya menurunkan $E_a$ maju & balik." },
-  { id: 36, cpmk: 1, core: true, tag: "Kapur", q: "Cara maksimalkan $\\text{CaO}$ pada $\\text{CaCO}_3(s)\\rightleftharpoons\\text{CaO}(s)+\\text{CO}_2(g)$ ($\\Delta H>0$)?", a: "**Naikkan suhu** ($K$ naik) dan **keluarkan $\\text{CO}_2$** ($Q_p<K_p$)." },
-  { id: 37, cpmk: 1, core: true, tag: "Karbonasi", q: "Dampak $\\text{Ca(OH)}_2+\\text{CO}_2\\to\\text{CaCO}_3+\\text{H}_2\\text{O}$ pada beton bertulang?", a: "Mengonsumsi alkalinitas $\\Rightarrow$ **pH pori turun**, lapisan pasif baja melemah." },
+  { id: 20, cpmk: 1, core: true, tag: "Ubah K", q: "$\\text{N}_2\\text{O}_4\\rightleftharpoons 2\\text{NO}_2$ ($K=4{,}63\\times 10^{-3}$). Hitung $K$ untuk $\\text{NO}_2\\rightleftharpoons\\frac{1}{2}\\text{N}_2\\text{O}_4$!", a: "Dibalik & bagi 2: $K_{\\text{baru}} = 1/\\sqrt{4{,}63\\times 10^{-3}} =$ <b>14,7</b>." },
+  { id: 21, cpmk: 1, core: true, tag: "Total K", q: "$\\text{N}_2+\\text{O}_2\\rightleftharpoons 2\\text{NO}$ ($K_1=4{,}3\\times 10^{-25}$), $2\\text{NO}+\\text{O}_2\\rightleftharpoons 2\\text{NO}_2$ ($K_2=6{,}4\\times 10^9$). $K_{\\text{tot}}$?", a: "Dijumlahkan: $K_{\\text{tot}} = K_1 \\times K_2 = (4{,}3\\times 10^{-25})(6{,}4\\times 10^9) =$ <b>$2{,}75\\times 10^{-15}$</b>." },
+  { id: 22, cpmk: 1, core: false, tag: "Kuosien Q", q: "Aturan arah reaksi dari $Q$ vs $K$?", a: "$Q\lt K$: ke kanan; $Q=K$: setimbang; $Q\gt K$: ke kiri." },
+  { id: 23, cpmk: 1, core: true, tag: "Hitung Q", q: "$\\text{CH}_4+2\\text{H}_2\\text{S}\\rightleftharpoons\\text{CS}_2+4\\text{H}_2$ ($K_c=0{,}036$). $[\\text{CH}_4]=[\\text{CS}_2]=4\\text{ M}$, $[\\text{H}_2\\text{S}]=[\\text{H}_2]=8\\text{ M}$. Arah?", a: "$Q_c = \\frac{4\\times 8^4}{4\\times 8^2} = 64 \gt  K_c \\Rightarrow$ <b>ke kiri</b>." },
+  { id: 24, cpmk: 1, core: true, tag: "MRS HI", q: "$4\\text{ mol HI}$ dalam $5\\text{ L}$, setimbang $0{,}442\\text{ mol I}_2$ ($2\\text{HI}\\rightleftharpoons\\text{H}_2+\\text{I}_2$). $K_c$?", a: "$[\\text{I}_2]=0{,}0884\\text{ M}$, $[\\text{HI}]=0{,}8-2(0{,}0884)=0{,}6232\\text{ M} \\Rightarrow K_c = (0{,}0884/0{,}6232)^2 =$ <b>0,0201</b>." },
+  { id: 25, cpmk: 1, core: true, tag: "MRS HF", q: "$\\text{H}_2+\\text{F}_2\\rightleftharpoons 2\\text{HF}$ ($K_c=115$). Awal semua $2{,}0\\text{ M}$. $[\\text{HF}]_{\\text{eq}}$?", a: "$\\frac{2+2x}{2-x}=\\sqrt{115}=10{,}724 \\Rightarrow x=1{,}528 \\Rightarrow [\\text{HF}]=2+2(1{,}528)=$ <b>5,06 M</b>." },
+  { id: 26, cpmk: 1, core: false, tag: "MRS Kuadrat", q: "$\\text{Br}_2\\rightleftharpoons 2\\text{Br}$ ($K_c=1{,}1\\times 10^{-3}$). Awal $[\\text{Br}_2]=0{,}063$, $[\\text{Br}]=0{,}012$. Pilih akar $x$?", a: "$Q_c=2{,}29\\times 10^{-3}\gt K_c$ (ke kiri). Pilih akar $x=0{,}001779\\text{ M}$ agar $[\\text{Br}]\gt 0$." },
+  { id: 27, cpmk: 1, core: true, tag: "Padatan", q: "$\\text{C}(s)+\\text{H}_2\\text{O}(g)\\rightleftharpoons\\text{CO}(g)+\\text{H}_2(g)$: jika $\\text{C}(s)$ ditambah, $[\\text{CO}]$?", a: "<b>Tetap</b>, karena padatan murni aktivitas $=1$ (selama $\\text{C}(s)$ sudah ada)." },
+  { id: 28, cpmk: 1, core: false, tag: "Ambil CO", q: "Pada reaksi no. 27, jika $\\text{CO}(g)$ diambil dari wadah, arah geser?", a: "$Q$ mengecil ($Q\lt K$) $\\Rightarrow$ <b>bergeser ke kanan</b>, $[\\text{H}_2\\text{O}]$ berkurang." },
+  { id: 29, cpmk: 1, core: true, tag: "Kompresi", q: "Saat volume diperkecil ($T$ tetap), $2\\text{PbS}(s)+3\\text{O}_2(g)\\rightleftharpoons 2\\text{PbO}(s)+2\\text{SO}_2(g)$ geser?", a: "3 mol gas $\\to$ 2 mol gas $\\Rightarrow$ <b>ke kanan</b> (ke mol gas lebih sedikit)." },
+  { id: 30, cpmk: 1, core: false, tag: "Kompresi", q: "Jika $\\Delta n_{\\text{gas}}=0$ (misal $\\text{H}_2+\\text{CO}_2\\rightleftharpoons\\text{H}_2\\text{O}+\\text{CO}$) dikompresi?", a: "<b>Tidak bergeser</b> (jumlah mol gas kedua ruas sama)." },
+  { id: 31, cpmk: 1, core: true, tag: "Gas Inert", q: "Tambah gas inert (Ar) pada <b>volume & $T$ tetap</b>?", a: "$P_{\\text{tot}}$ naik, $P_{\\text{parsial}}$ gas reaktif tetap $\\Rightarrow Q$ tetap, <b>tidak bergeser</b>." },
+  { id: 32, cpmk: 1, core: false, tag: "Gas Inert", q: "Tambah gas inert pada <b>tekanan total & $T$ tetap</b>?", a: "$V$ membesar, $P_{\\text{parsial}}$ turun $\\Rightarrow$ <b>bergeser ke sisi mol gas lebih banyak</b>." },
+  { id: 33, cpmk: 1, core: false, tag: "Suhu Endo", q: "Reaksi endotermik ($\\Delta H\gt 0$) jika suhu dinaikkan?", a: "Bergeser <b>ke kanan</b> dan nilai <b>$K$ meningkat</b>." },
+  { id: 34, cpmk: 1, core: true, tag: "Suhu+Kat", q: "$\\text{N}_2+3\\text{H}_2\\rightleftharpoons 2\\text{NH}_3$ ($\\Delta H\lt 0$): suhu naik + katalis Fe?", a: "$\\Delta H\lt 0 \\Rightarrow$ <b>$K$ menurun</b> (geser kiri); katalis hanya <b>mempercepat setimbang</b>." },
+  { id: 35, cpmk: 1, core: false, tag: "Katalis", q: "Pengaruh katalis terhadap nilai $K$ dan komposisi setimbang?", a: "<b>$K$ dan komposisi tetap</b>; katalis hanya menurunkan $E_a$ maju & balik." },
+  { id: 36, cpmk: 1, core: true, tag: "Kapur", q: "Cara maksimalkan $\\text{CaO}$ pada $\\text{CaCO}_3(s)\\rightleftharpoons\\text{CaO}(s)+\\text{CO}_2(g)$ ($\\Delta H\gt 0$)?", a: "<b>Naikkan suhu</b> ($K$ naik) dan <b>keluarkan $\\text{CO}_2$</b> ($Q_p\lt K_p$)." },
+  { id: 37, cpmk: 1, core: true, tag: "Karbonasi", q: "Dampak $\\text{Ca(OH)}_2+\\text{CO}_2\\to\\text{CaCO}_3+\\text{H}_2\\text{O}$ pada beton bertulang?", a: "Mengonsumsi alkalinitas $\\Rightarrow$ <b>pH pori turun</b>, lapisan pasif baja melemah." },
   { id: 38, cpmk: 1, core: false, tag: "Pelindian", q: "Mengapa air mengalir mempercepat pelindian $\\text{Ca(OH)}_2(s)\\rightleftharpoons\\text{Ca}^{2+}+2\\text{OH}^-$?", a: "Air membawa ion keluar $\\Rightarrow Q$ turun di bawah $K_{sp}$, pelarutan berlanjut." },
 
   // ==================== CPMK 2: REDOKS & ELEKTROKIMIA (39–75) ====================
   { id: 39, cpmk: 2, core: false, tag: "Biloks", q: "Biloks unsur bebas, $\\text{O}$, dan $\\text{H}$?", a: "Unsur bebas $=0$; $\\text{O}=-2$ (peroksida $-1$); $\\text{H}=+1$ (hidrida logam $-1$)." },
-  { id: 40, cpmk: 2, core: true, tag: "Biloks Mn,C", q: "Perubahan biloks $\\text{MnO}_4^-+\\text{C}_2\\text{O}_4^{2-}\\to\\text{Mn}^{2+}+\\text{CO}_2$?", a: "**$\\text{Mn}: +7\\to +2$ (reduksi)**; **$\\text{C}: +3\\to +4$ (oksidasi)**." },
+  { id: 40, cpmk: 2, core: true, tag: "Biloks Mn,C", q: "Perubahan biloks $\\text{MnO}_4^-+\\text{C}_2\\text{O}_4^{2-}\\to\\text{Mn}^{2+}+\\text{CO}_2$?", a: "<b>$\\text{Mn}: +7\\to +2$ (reduksi)</b>; <b>$\\text{C}: +3\\to +4$ (oksidasi)</b>." },
   { id: 41, cpmk: 2, core: false, tag: "Biloks Cr,S", q: "Biloks $\\text{Cr}$ dalam $\\text{Cr}_2\\text{O}_7^{2-}$ dan $\\text{S}$ dalam $\\text{FeS}_2$?", a: "$2\\text{Cr}+7(-2)=-2 \\Rightarrow \\text{Cr}=+6$; $\\text{Fe}(+2)+2\\text{S}=0 \\Rightarrow \\text{S}=-1$." },
-  { id: 42, cpmk: 2, core: true, tag: "Reduktor", q: "Pada $\\text{Zn}+2\\text{H}^+\\to\\text{Zn}^{2+}+\\text{H}_2$, mana oksidator & reduktor?", a: "**$\\text{Zn}$ teroksidasi = reduktor**; **$\\text{H}^+$ tereduksi = oksidator**." },
-  { id: 43, cpmk: 2, core: true, tag: "Setara Asam", q: "Koefisien $\\text{H}^+,\\text{MnO}_4^-,\\text{C}_2\\text{O}_4^{2-}$ setelah setara di suasana asam?", a: "$16\\text{H}^++2\\text{MnO}_4^-+5\\text{C}_2\\text{O}_4^{2-}\\to 2\\text{Mn}^{2+}+8\\text{H}_2\\text{O}+10\\text{CO}_2$ (**16, 2, 5**)." },
+  { id: 42, cpmk: 2, core: true, tag: "Reduktor", q: "Pada $\\text{Zn}+2\\text{H}^+\\to\\text{Zn}^{2+}+\\text{H}_2$, mana oksidator & reduktor?", a: "<b>$\\text{Zn}$ teroksidasi = reduktor</b>; <b>$\\text{H}^+$ tereduksi = oksidator</b>." },
+  { id: 43, cpmk: 2, core: true, tag: "Setara Asam", q: "Koefisien $\\text{H}^+,\\text{MnO}_4^-,\\text{C}_2\\text{O}_4^{2-}$ setelah setara di suasana asam?", a: "$16\\text{H}^++2\\text{MnO}_4^-+5\\text{C}_2\\text{O}_4^{2-}\\to 2\\text{Mn}^{2+}+8\\text{H}_2\\text{O}+10\\text{CO}_2$ (<b>16, 2, 5</b>)." },
   { id: 44, cpmk: 2, core: false, tag: "Setengah Rx", q: "Urutan setarakan setengah reaksi di suasana asam?", a: "1) Atom selain O,H; 2) O pakai $\\text{H}_2\\text{O}$; 3) H pakai $\\text{H}^+$; 4) Muatan pakai $e^-$." },
-  { id: 45, cpmk: 2, core: true, tag: "Suasana Basa", q: "Langkah tambahan menyetarakan redoks dalam larutan basa?", a: "**Tambah $\\text{OH}^-$ di kedua ruas** sejumlah $\\text{H}^+$ untuk menetralkan $\\text{H}^+$ jadi $\\text{H}_2\\text{O}$." },
+  { id: 45, cpmk: 2, core: true, tag: "Suasana Basa", q: "Langkah tambahan menyetarakan redoks dalam larutan basa?", a: "<b>Tambah $\\text{OH}^-$ di kedua ruas</b> sejumlah $\\text{H}^+$ untuk menetralkan $\\text{H}^+$ jadi $\\text{H}_2\\text{O}$." },
   { id: 46, cpmk: 2, core: false, tag: "Stoikiometri", q: "Berapa mol $e^-$ ditransfer per mol $\\text{MnO}_4^-$ menjadi $\\text{Mn}^{2+}$?", a: "$5\\text{ mol }e^-$ ($\\text{Mn}: +7\\to +2$)." },
-  { id: 47, cpmk: 2, core: false, tag: "Sel Volta", q: "Di mana oksidasi dan reduksi pada Sel Volta?", a: "**Anode: oksidasi** (kutub $-$); **Katode: reduksi** (kutub $+$); $e^-$ ke katode." },
-  { id: 48, cpmk: 2, core: true, tag: "Jembatan", q: "Fungsi jembatan garam pada Sel Volta?", a: "Menjaga netralitas muatan: **kation $\\to$ katode**, **anion $\\to$ anode**." },
+  { id: 47, cpmk: 2, core: false, tag: "Sel Volta", q: "Di mana oksidasi dan reduksi pada Sel Volta?", a: "<b>Anode: oksidasi</b> (kutub $-$); <b>Katode: reduksi</b> (kutub $+$); $e^-$ ke katode." },
+  { id: 48, cpmk: 2, core: true, tag: "Jembatan", q: "Fungsi jembatan garam pada Sel Volta?", a: "Menjaga netralitas muatan: <b>kation $\\to$ katode</b>, <b>anion $\\to$ anode</b>." },
   { id: 49, cpmk: 2, core: false, tag: "Satuan Volt", q: "Definisi $1\\text{ Volt}$ dan potensial SHE?", a: "$1\\text{ V}=1\\text{ J/C}$; Elektrode Hidrogen Standar (SHE) $= 0{,}00\\text{ V}$." },
-  { id: 50, cpmk: 2, core: true, tag: "Hitung E°sel", q: "$E^\\circ(\\text{Cu}^{2+}/\\text{Cu})=+0{,}34\\text{ V}$, $E^\\circ(\\text{Zn}^{2+}/\\text{Zn})=-0{,}76\\text{ V}$. $E^\\circ_{\\text{sel}}$?", a: "$E^\\circ_{\\text{kat}} - E^\\circ_{\\text{an}} = +0{,}34 - (-0{,}76) =$ **+1,10 V**." },
-  { id: 51, cpmk: 2, core: false, tag: "Sifat Intensif", q: "Apakah $E^\\circ_{\\text{red}}$ dikalikan koefisien saat hitung $E^\\circ_{\\text{sel}}$?", a: "**Tidak!** $E^\\circ$ adalah sifat intensif (energi per satuan muatan)." },
-  { id: 52, cpmk: 2, core: true, tag: "Kekuatan E°", q: "Ciri reduktor terkuat dan oksidator terkuat dari tabel $E^\\circ_{\\text{red}}$?", a: "**Reduktor terkuat: $E^\\circ_{\\text{red}}$ paling negatif**; oksidator terkuat: paling positif." },
+  { id: 50, cpmk: 2, core: true, tag: "Hitung E°sel", q: "$E^\\circ(\\text{Cu}^{2+}/\\text{Cu})=+0{,}34\\text{ V}$, $E^\\circ(\\text{Zn}^{2+}/\\text{Zn})=-0{,}76\\text{ V}$. $E^\\circ_{\\text{sel}}$?", a: "$E^\\circ_{\\text{kat}} - E^\\circ_{\\text{an}} = +0{,}34 - (-0{,}76) =$ <b>+1,10 V</b>." },
+  { id: 51, cpmk: 2, core: false, tag: "Sifat Intensif", q: "Apakah $E^\\circ_{\\text{red}}$ dikalikan koefisien saat hitung $E^\\circ_{\\text{sel}}$?", a: "<b>Tidak!</b> $E^\\circ$ adalah sifat intensif (energi per satuan muatan)." },
+  { id: 52, cpmk: 2, core: true, tag: "Kekuatan E°", q: "Ciri reduktor terkuat dan oksidator terkuat dari tabel $E^\\circ_{\\text{red}}$?", a: "<b>Reduktor terkuat: $E^\\circ_{\\text{red}}$ paling negatif</b>; oksidator terkuat: paling positif." },
   { id: 53, cpmk: 2, core: false, tag: "Konstanta F", q: "Nilai konstanta Faraday ($F$) dan rumus $\\Delta G^\\circ$?", a: "$F = 96.485\\text{ C/mol}$; $\\Delta G^\\circ = -nFE^\\circ$." },
-  { id: 54, cpmk: 2, core: true, tag: "Spontan ΔG°", q: "Syarat reaksi redoks berlangsung spontan?", a: "**$E^\\circ_{\\text{sel}} > 0$** dan **$\\Delta G^\\circ < 0$**." },
-  { id: 55, cpmk: 2, core: false, tag: "Hitung ΔG°", q: "Hitung $\\Delta G^\\circ$ untuk sel $\\text{Zn}/\\text{Cu}$ ($n=2, E^\\circ=+1{,}10\\text{ V}$)?", a: "$\\Delta G^\\circ = -2(96.485)(1{,}10) = -212.267\\text{ J} \\approx$ **-212,3 kJ**." },
+  { id: 54, cpmk: 2, core: true, tag: "Spontan ΔG°", q: "Syarat reaksi redoks berlangsung spontan?", a: "<b>$E^\\circ_{\\text{sel}} \gt  0$</b> dan <b>$\\Delta G^\\circ \lt  0$</b>." },
+  { id: 55, cpmk: 2, core: false, tag: "Hitung ΔG°", q: "Hitung $\\Delta G^\\circ$ untuk sel $\\text{Zn}/\\text{Cu}$ ($n=2, E^\\circ=+1{,}10\\text{ V}$)?", a: "$\\Delta G^\\circ = -2(96.485)(1{,}10) = -212.267\\text{ J} \\approx$ <b>-212,3 kJ</b>." },
   { id: 56, cpmk: 2, core: false, tag: "Nernst 298K", q: "Persamaan Nernst pada suhu kamar ($298\\text{ K}$)?", a: "$E = E^\\circ - \\frac{0{,}0592}{n}\\log Q$." },
-  { id: 57, cpmk: 2, core: true, tag: "Hitung Nernst", q: "Sel $\\text{Zn}|\\text{Zn}^{2+}(0{,}01\\text{ M})||\\text{Cu}^{2+}(1{,}0\\text{ M})|\\text{Cu}$ ($E^\\circ=1{,}10\\text{ V}, n=2$). $E$?", a: "$Q=0{,}01/1=10^{-2} \\Rightarrow E = 1{,}10 - \\frac{0{,}0592}{2}(-2) =$ **+1,16 V**." },
-  { id: 58, cpmk: 2, core: true, tag: "Konsentrasi", q: "Nilai $E^\\circ_{\\text{sel}}$ dan $E_{\\text{sel}}$ pada sel konsentrasi?", a: "**$E^\\circ_{\\text{sel}} = 0$**, tetapi **$E_{\\text{sel}} \\neq 0$** selama konsentrasi berbeda ($Q\\neq 1$)." },
+  { id: 57, cpmk: 2, core: true, tag: "Hitung Nernst", q: "Sel $\\text{Zn}|\\text{Zn}^{2+}(0{,}01\\text{ M})||\\text{Cu}^{2+}(1{,}0\\text{ M})|\\text{Cu}$ ($E^\\circ=1{,}10\\text{ V}, n=2$). $E$?", a: "$Q=0{,}01/1=10^{-2} \\Rightarrow E = 1{,}10 - \\frac{0{,}0592}{2}(-2) =$ <b>+1,16 V</b>." },
+  { id: 58, cpmk: 2, core: true, tag: "Konsentrasi", q: "Nilai $E^\\circ_{\\text{sel}}$ dan $E_{\\text{sel}}$ pada sel konsentrasi?", a: "<b>$E^\\circ_{\\text{sel}} = 0$</b>, tetapi <b>$E_{\\text{sel}} \\neq 0$</b> selama konsentrasi berbeda ($Q\\neq 1$)." },
   { id: 59, cpmk: 2, core: false, tag: "Baterai", q: "Perbedaan baterai alkalin vs sel bahan bakar $\\text{H}_2$?", a: "Alkalin: reaktan tertutup; Fuel cell: $\\text{H}_2$ & $\\text{O}_2$ dipasok kontinu." },
-  { id: 60, cpmk: 2, core: false, tag: "4 Syarat", q: "4 syarat terjadinya sel korosi baja?", a: "**Anode + Katode + Elektrolit + Jalur elektron**." },
-  { id: 61, cpmk: 2, core: true, tag: "Korosi Baja", q: "Reaksi anodik dan katodik pada korosi baja?", a: "**Anode:** $\\text{Fe}\\to\\text{Fe}^{2+}+2e^-$; **Katode:** $\\text{O}_2+2\\text{H}_2\\text{O}+4e^-\\to 4\\text{OH}^-$." },
-  { id: 62, cpmk: 2, core: false, tag: "Pasif Beton", q: "Bagaimana beton menjaga baja tidak berkarat?", a: "Air pori sangat basa ($\\text{pH} > 12{,}5$) membentuk **lapisan pasif** tipis pada baja." },
-  { id: 63, cpmk: 2, core: false, tag: "Pemicu", q: "Dua pemicu utama rusaknya lapisan pasif baja beton?", a: "**Karbonasi** (menurunkan pH pori) & **ion $\\text{Cl}^-$** (merusak pasif secara lokal)." },
-  { id: 64, cpmk: 2, core: true, tag: "Spalling", q: "Kenapa karat bikin selimut beton retak & terkelupas?", a: "**Volume produk karat mengembang** jauh lebih besar, menekan selimut beton." },
-  { id: 65, cpmk: 2, core: true, tag: "Anoda Korban", q: "Mengapa $\\text{Zn}, \\text{Mg}, \\text{Al}$ dipakai sebagai anoda korban baja?", a: "$E^\\circ_{\\text{red}}$ **lebih negatif dari $\\text{Fe}$**, sehingga teroksidasi duluan & baja jadi katode." },
-  { id: 66, cpmk: 2, core: false, tag: "Bahaya Cu", q: "Apa akibat menempelkan Tembaga ($\\text{Cu}, +0{,}34\\text{ V}$) ke baja?", a: "$E^\\circ\\text{ Cu} > \\text{Fe}$ $\\Rightarrow$ **baja dipaksa jadi anode dan hancur lebih cepat**!" },
-  { id: 67, cpmk: 2, core: false, tag: "ICCP", q: "Kapan proteksi katodik arus paksa (ICCP) digunakan?", a: "Pada **struktur besar** yang butuh kontrol arus proteksi secara presisi." },
-  { id: 68, cpmk: 2, core: true, tag: "Monitoring", q: "Uji lapangan pemetaan peluang korosi aktif jembatan?", a: "**Potensial setengah sel** (peta korosi) & **resistivitas beton** (aliran ionik)." },
-  { id: 69, cpmk: 2, core: false, tag: "Laju Korosi", q: "Metode elektrokimia pengukur laju korosi sesaat?", a: "**Polarisasi linear** (dikombinasi uji klorida/karbonasi untuk keputusan perbaikan)." },
-  { id: 70, cpmk: 2, core: true, tag: "Elektrokoag", q: "Peran anoda $\\text{Fe}$ atau $\\text{Al}$ pada elektrokoagulasi air?", a: "**Melarut jadi ion $\\text{Fe}^{2+}/\\text{Al}^{3+}$** membentuk koagulan hidroksida dalam air." },
-  { id: 71, cpmk: 2, core: false, tag: "Katoda Air", q: "Reaksi di katode saat elektrokoagulasi air limbah?", a: "Menghasilkan gas **$\\text{H}_2$** dan **menaikkan pH lokal**." },
-  { id: 72, cpmk: 2, core: false, tag: "Elektro-Oks", q: "Fungsi elektrooksidasi vs elektrodeposisi limbah?", a: "Elektrooksidasi: urai **organik**; Elektrodeposisi: pulihkan **ion logam**." },
+  { id: 60, cpmk: 2, core: false, tag: "4 Syarat", q: "4 syarat terjadinya sel korosi baja?", a: "<b>Anode + Katode + Elektrolit + Jalur elektron</b>." },
+  { id: 61, cpmk: 2, core: true, tag: "Korosi Baja", q: "Reaksi anodik dan katodik pada korosi baja?", a: "<b>Anode:</b> $\\text{Fe}\\to\\text{Fe}^{2+}+2e^-$; <b>Katode:</b> $\\text{O}_2+2\\text{H}_2\\text{O}+4e^-\\to 4\\text{OH}^-$." },
+  { id: 62, cpmk: 2, core: false, tag: "Pasif Beton", q: "Bagaimana beton menjaga baja tidak berkarat?", a: "Air pori sangat basa ($\\text{pH} \gt  12{,}5$) membentuk <b>lapisan pasif</b> tipis pada baja." },
+  { id: 63, cpmk: 2, core: false, tag: "Pemicu", q: "Dua pemicu utama rusaknya lapisan pasif baja beton?", a: "<b>Karbonasi</b> (menurunkan pH pori) & <b>ion $\\text{Cl}^-$</b> (merusak pasif secara lokal)." },
+  { id: 64, cpmk: 2, core: true, tag: "Spalling", q: "Kenapa karat bikin selimut beton retak & terkelupas?", a: "<b>Volume produk karat mengembang</b> jauh lebih besar, menekan selimut beton." },
+  { id: 65, cpmk: 2, core: true, tag: "Anoda Korban", q: "Mengapa $\\text{Zn}, \\text{Mg}, \\text{Al}$ dipakai sebagai anoda korban baja?", a: "$E^\\circ_{\\text{red}}$ <b>lebih negatif dari $\\text{Fe}$</b>, sehingga teroksidasi duluan & baja jadi katode." },
+  { id: 66, cpmk: 2, core: false, tag: "Bahaya Cu", q: "Apa akibat menempelkan Tembaga ($\\text{Cu}, +0{,}34\\text{ V}$) ke baja?", a: "$E^\\circ\\text{ Cu} \gt  \\text{Fe}$ $\\Rightarrow$ <b>baja dipaksa jadi anode dan hancur lebih cepat</b>!" },
+  { id: 67, cpmk: 2, core: false, tag: "ICCP", q: "Kapan proteksi katodik arus paksa (ICCP) digunakan?", a: "Pada <b>struktur besar</b> yang butuh kontrol arus proteksi secara presisi." },
+  { id: 68, cpmk: 2, core: true, tag: "Monitoring", q: "Uji lapangan pemetaan peluang korosi aktif jembatan?", a: "<b>Potensial setengah sel</b> (peta korosi) & <b>resistivitas beton</b> (aliran ionik)." },
+  { id: 69, cpmk: 2, core: false, tag: "Laju Korosi", q: "Metode elektrokimia pengukur laju korosi sesaat?", a: "<b>Polarisasi linear</b> (dikombinasi uji klorida/karbonasi untuk keputusan perbaikan)." },
+  { id: 70, cpmk: 2, core: true, tag: "Elektrokoag", q: "Peran anoda $\\text{Fe}$ atau $\\text{Al}$ pada elektrokoagulasi air?", a: "<b>Melarut jadi ion $\\text{Fe}^{2+}/\\text{Al}^{3+}$</b> membentuk koagulan hidroksida dalam air." },
+  { id: 71, cpmk: 2, core: false, tag: "Katoda Air", q: "Reaksi di katode saat elektrokoagulasi air limbah?", a: "Menghasilkan gas <b>$\\text{H}_2$</b> dan <b>menaikkan pH lokal</b>." },
+  { id: 72, cpmk: 2, core: false, tag: "Elektro-Oks", q: "Fungsi elektrooksidasi vs elektrodeposisi limbah?", a: "Elektrooksidasi: urai <b>organik</b>; Elektrodeposisi: pulihkan <b>ion logam</b>." },
   { id: 73, cpmk: 2, core: false, tag: "Jembatan Laut", q: "Urutan diagnosis jembatan beton di lingkungan laut?", a: "Inspeksi visual $\\to$ peta potensial & resistivitas $\\to$ uji $\\text{Cl}^-$/karbonasi $\\to$ proteksi." },
-  { id: 74, cpmk: 2, core: false, tag: "Oksidasi Mn", q: "Pada $2\\text{MnO}_4^-+5\\text{C}_2\\text{O}_4^{2-}+16\\text{H}^+$, berapa mol $\\text{CO}_2$ terbentuk?", a: "5 mol $\\text{C}_2\\text{O}_4^{2-}$ menghasilkan **10 mol $\\text{CO}_2$**." },
+  { id: 74, cpmk: 2, core: false, tag: "Oksidasi Mn", q: "Pada $2\\text{MnO}_4^-+5\\text{C}_2\\text{O}_4^{2-}+16\\text{H}^+$, berapa mol $\\text{CO}_2$ terbentuk?", a: "5 mol $\\text{C}_2\\text{O}_4^{2-}$ menghasilkan <b>10 mol $\\text{CO}_2$</b>." },
   { id: 75, cpmk: 2, core: false, tag: "Beda E°", q: "Bagaimana cara memperbesar tegangan $E^\\circ_{\\text{sel}}$?", a: "Perbesar selisih $E^\\circ_{\\text{red}}$ antara katode (paling $+$) dan anode (paling $-$)." },
 
   // ==================== CPMK 3: KIMIA LINGKUNGAN (76–100) ====================
-  { id: 76, cpmk: 3, core: false, tag: "Jalur", q: "3 komponen pelacakan pencemar di proyek?", a: "**Sumber** (cuci beton) $\\to$ **Jalur** (drainase/tanah) $\\to$ **Penerima** (sungai/sumur)." },
-  { id: 77, cpmk: 3, core: true, tag: "Adveksi", q: "Beda adveksi, dispersi, dan resuspensi di sungai?", a: "**Adveksi:** ikut arus; **Dispersi:** menyebar; **Resuspensi:** sedimen terangkat debit tinggi." },
+  { id: 76, cpmk: 3, core: false, tag: "Jalur", q: "3 komponen pelacakan pencemar di proyek?", a: "<b>Sumber</b> (cuci beton) $\\to$ <b>Jalur</b> (drainase/tanah) $\\to$ <b>Penerima</b> (sungai/sumur)." },
+  { id: 77, cpmk: 3, core: true, tag: "Adveksi", q: "Beda adveksi, dispersi, dan resuspensi di sungai?", a: "<b>Adveksi:</b> ikut arus; <b>Dispersi:</b> menyebar; <b>Resuspensi:</b> sedimen terangkat debit tinggi." },
   { id: 78, cpmk: 3, core: false, tag: "Mobilitas", q: "4 reaksi kimia pengubah mobilitas pencemar?", a: "Asam-basa (kelarutan), Redoks (biloks Fe), Adsorpsi (ikat permukaan), Presipitasi (endap)." },
-  { id: 79, cpmk: 3, core: true, tag: "Neraca Massa", q: "Hulu $8\\text{ L/s}$ ($\\text{Cl}^-=20\\text{ mg/L}$) + masukan $2\\text{ L/s}$ ($100\\text{ mg/L}$). $C_{\\text{camp}}$?", a: "$C = \\frac{8(20)+2(100)}{8+2} = \\frac{360}{10} =$ **36 mg/L**." },
-  { id: 80, cpmk: 3, core: true, tag: "Skala pH", q: "Berapa kali aktivitas $\\text{H}^+$ pada $\\text{pH }5$ dibanding $\\text{pH }7$?", a: "$10^{-5}/10^{-7} = 10^2 =$ **100 kali** lebih besar." },
+  { id: 79, cpmk: 3, core: true, tag: "Neraca Massa", q: "Hulu $8\\text{ L/s}$ ($\\text{Cl}^-=20\\text{ mg/L}$) + masukan $2\\text{ L/s}$ ($100\\text{ mg/L}$). $C_{\\text{camp}}$?", a: "$C = \\frac{8(20)+2(100)}{8+2} = \\frac{360}{10} =$ <b>36 mg/L</b>." },
+  { id: 80, cpmk: 3, core: true, tag: "Skala pH", q: "Berapa kali aktivitas $\\text{H}^+$ pada $\\text{pH }5$ dibanding $\\text{pH }7$?", a: "$10^{-5}/10^{-7} = 10^2 =$ <b>100 kali</b> lebih besar." },
   { id: 81, cpmk: 3, core: false, tag: "Alkalinitas", q: "Apa fungsi alkalinitas ($\text{HCO}_3^-$) di air?", a: "Kapasitas air menetralkan asam ($\text{HCO}_3^-+\\text{H}^+\\rightleftharpoons\\text{CO}_2+\\text{H}_2\\text{O}$)." },
-  { id: 82, cpmk: 3, core: false, tag: "Kesadahan", q: "Penyebab kesadahan & syarat terbentuk kerak pipa?", a: "$\\text{Ca}^{2+}$ & $\\text{Mg}^{2+}$; kerak $\\text{CaCO}_3(s)$ terbentuk bila **$Q > K_{sp}$**." },
-  { id: 83, cpmk: 3, core: false, tag: "DO vs Suhu", q: "Pengaruh kenaikan suhu air terhadap DO jenuh?", a: "Suhu naik $\\Rightarrow$ **kelarutan $\\text{O}_2$ turun** (pada $30^\\circ\\text{C}, \\text{DO}\\approx 7{,}6\\text{ mg/L}$)." },
-  { id: 84, cpmk: 3, core: true, tag: "BOD5", q: "$\\text{DO}_0=8{,}2$, $\\text{DO}_5=3{,}4\\text{ mg/L}$, sampel $10\\text{ mL}$ di botol $300\\text{ mL}$. $\\text{BOD}_5$?", a: "$P=10/300=1/30 \\Rightarrow \\text{BOD}_5 = (8{,}2-3{,}4)/(1/30) =$ **144 mg O₂/L**." },
+  { id: 82, cpmk: 3, core: false, tag: "Kesadahan", q: "Penyebab kesadahan & syarat terbentuk kerak pipa?", a: "$\\text{Ca}^{2+}$ & $\\text{Mg}^{2+}$; kerak $\\text{CaCO}_3(s)$ terbentuk bila <b>$Q \gt  K_{sp}$</b>." },
+  { id: 83, cpmk: 3, core: false, tag: "DO vs Suhu", q: "Pengaruh kenaikan suhu air terhadap DO jenuh?", a: "Suhu naik $\\Rightarrow$ <b>kelarutan $\\text{O}_2$ turun</b> (pada $30^\\circ\\text{C}, \\text{DO}\\approx 7{,}6\\text{ mg/L}$)." },
+  { id: 84, cpmk: 3, core: true, tag: "BOD5", q: "$\\text{DO}_0=8{,}2$, $\\text{DO}_5=3{,}4\\text{ mg/L}$, sampel $10\\text{ mL}$ di botol $300\\text{ mL}$. $\\text{BOD}_5$?", a: "$P=10/300=1/30 \\Rightarrow \\text{BOD}_5 = (8{,}2-3{,}4)/(1/30) =$ <b>144 mg O₂/L</b>." },
   { id: 85, cpmk: 3, core: false, tag: "BOD(t)", q: "Rumus kinetika orde-1 $\\text{BOD}(t)$ & arti $L_0$?", a: "$\\text{BOD}(t)=L_0(1-e^{-kt})$; $L_0=$ BOD ultimat (hari ke-5 $\\approx 68\\% L_0$)." },
-  { id: 86, cpmk: 3, core: false, tag: "Eutrofikasi", q: "Dampak masukan N & P berlebih pada waduk?", a: "Ledakan alga $\\to$ penguraian biomassa **menguras $\\text{O}_2$ (DO anjlok)**." },
-  { id: 87, cpmk: 3, core: true, tag: "Laju Beban", q: "$\\text{TSS}=120\\text{ mg/L}$, $Q=2{,}0\\text{ L/s}$. Massa TSS selama $20\\text{ menit}$?", a: "$120\\times 2{,}0=240\\text{ mg/s}=0{,}24\\text{ g/s} \\Rightarrow 0{,}24\\times 1200\\text{ s} =$ **288 g**." },
-  { id: 88, cpmk: 3, core: false, tag: "Hujan TSS", q: "Mengapa saat hujan debit naik, laju beban TSS bisa lebih besar?", a: "Meski konsentrasi TSS per liter turun, hasil kali **$C \\times Q$ meningkat** ($1{,}14\\to 1{,}44\\text{ g/s}$)." },
-  { id: 89, cpmk: 3, core: false, tag: "Air Minum", q: "Urutan 5 tahap pengolahan air minum?", a: "**Koagulasi $\\to$ Flokulasi $\\to$ Sedimentasi $\\to$ Filtrasi $\\to$ Disinfeksi**." },
-  { id: 90, cpmk: 3, core: true, tag: "Koagulasi", q: "Tawas $40\\text{ mg/L}$ ($0{,}5\\text{ mg CaCO}_3/\\text{mg}$), alk. awal $35\\text{ mg/L}$. Sisa?", a: "Terpakai $=40\\times 0{,}5=20\\text{ mg/L} \\Rightarrow$ Sisa $=35-20 =$ **15 mg/L CaCO₃**." },
-  { id: 91, cpmk: 3, core: false, tag: "Uji Jar", q: "Cara memilih dosis tawas terbaik pada Uji Jar?", a: "Pilih **dosis terendah** yang penuhi target (misal $\\le 3\\text{ NTU}$ & $\\text{pH}\\ge 6{,}5$)." },
+  { id: 86, cpmk: 3, core: false, tag: "Eutrofikasi", q: "Dampak masukan N & P berlebih pada waduk?", a: "Ledakan alga $\\to$ penguraian biomassa <b>menguras $\\text{O}_2$ (DO anjlok)</b>." },
+  { id: 87, cpmk: 3, core: true, tag: "Laju Beban", q: "$\\text{TSS}=120\\text{ mg/L}$, $Q=2{,}0\\text{ L/s}$. Massa TSS selama $20\\text{ menit}$?", a: "$120\\times 2{,}0=240\\text{ mg/s}=0{,}24\\text{ g/s} \\Rightarrow 0{,}24\\times 1200\\text{ s} =$ <b>288 g</b>." },
+  { id: 88, cpmk: 3, core: false, tag: "Hujan TSS", q: "Mengapa saat hujan debit naik, laju beban TSS bisa lebih besar?", a: "Meski konsentrasi TSS per liter turun, hasil kali <b>$C \\times Q$ meningkat</b> ($1{,}14\\to 1{,}44\\text{ g/s}$)." },
+  { id: 89, cpmk: 3, core: false, tag: "Air Minum", q: "Urutan 5 tahap pengolahan air minum?", a: "<b>Koagulasi $\\to$ Flokulasi $\\to$ Sedimentasi $\\to$ Filtrasi $\\to$ Disinfeksi</b>." },
+  { id: 90, cpmk: 3, core: true, tag: "Koagulasi", q: "Tawas $40\\text{ mg/L}$ ($0{,}5\\text{ mg CaCO}_3/\\text{mg}$), alk. awal $35\\text{ mg/L}$. Sisa?", a: "Terpakai $=40\\times 0{,}5=20\\text{ mg/L} \\Rightarrow$ Sisa $=35-20 =$ <b>15 mg/L CaCO₃</b>." },
+  { id: 91, cpmk: 3, core: false, tag: "Uji Jar", q: "Cara memilih dosis tawas terbaik pada Uji Jar?", a: "Pilih <b>dosis terendah</b> yang penuhi target (misal $\\le 3\\text{ NTU}$ & $\\text{pH}\\ge 6{,}5$)." },
   { id: 92, cpmk: 3, core: false, tag: "Sedimentasi", q: "Rumus kecepatan luapan permukaan bak sedimentasi?", a: "$v_0 = Q / A$ (contoh: $48\\text{ m}^3/\\text{jam} \\div 24\\text{ m}^2 = 2{,}0\\text{ m/jam}$)." },
-  { id: 93, cpmk: 3, core: true, tag: "Disinfeksi", q: "Kenapa klorinasi $\\text{HOCl}\\rightleftharpoons\\text{H}^++\\text{OCl}^-$ lebih efektif di pH rendah?", a: "pH rendah geser ke kiri $\\Rightarrow$ **fraksi $\\text{HOCl}$ meningkat** ($CT = C_{\\text{res}}\\times t$)." },
-  { id: 94, cpmk: 3, core: false, tag: "Lumpur Aktif", q: "Beda nitrifikasi aerob vs denitrifikasi anoksik?", a: "**Nitrifikasi:** $\\text{NH}_4^+\\to\\text{NO}_3^-$ (butuh $\\text{O}_2$ & alk.); **Denitrifikasi:** $\\text{NO}_3^-\\to\\text{N}_2(g)$." },
-  { id: 95, cpmk: 3, core: false, tag: "Stabil Kapur", q: "Mekanisme stabilisasi tanah lempung dengan kapur?", a: "$\\text{Ca}^{2+}$ tukar kation & flokulasi; pH tinggi picu **reaksi pozolanik** pengikat." },
-  { id: 96, cpmk: 3, core: true, tag: "Tanah Pirit", q: "Akibat galian mengekspos pirit ($4\\text{FeS}_2+15\\text{O}_2+14\\text{H}_2\\text{O}$)?", a: "Menghasilkan **keasaman tinggi ($16\\text{ H}^+$) & sulfat** yang melarutkan logam." },
-  { id: 97, cpmk: 3, core: true, tag: "Hukum Darcy", q: "Rumus debit Darcy $q$ dan kecepatan rata-rata air pori $v$?", a: "$q = K \\cdot i$, sehingga **$v = \\frac{K \\cdot i}{n_e}$** ($n_e=$ porositas efektif)." },
-  { id: 98, cpmk: 3, core: true, tag: "Karbonasi x", q: "$x=k\\sqrt{t}$ dengan $k=4\\text{ mm}/\\sqrt{\\text{th}}$, $t=25\\text{ th}$, selimut $30\\text{ mm}$. Sisa?", a: "$x=4\\times\\sqrt{25}=20\\text{ mm} \\Rightarrow$ Sisa ke tulangan $=30-20 =$ **10 mm**." },
-  { id: 99, cpmk: 3, core: false, tag: "Sulfat & ASR", q: "Beda serangan sulfat eksternal vs ASR pada beton?", a: "**Sulfat:** bentuk etringit/gipsum; **ASR:** alkali + silika agregat bentuk gel mengembang." },
+  { id: 93, cpmk: 3, core: true, tag: "Disinfeksi", q: "Kenapa klorinasi $\\text{HOCl}\\rightleftharpoons\\text{H}^++\\text{OCl}^-$ lebih efektif di pH rendah?", a: "pH rendah geser ke kiri $\\Rightarrow$ <b>fraksi $\\text{HOCl}$ meningkat</b> ($CT = C_{\\text{res}}\\times t$)." },
+  { id: 94, cpmk: 3, core: false, tag: "Lumpur Aktif", q: "Beda nitrifikasi aerob vs denitrifikasi anoksik?", a: "<b>Nitrifikasi:</b> $\\text{NH}_4^+\\to\\text{NO}_3^-$ (butuh $\\text{O}_2$ & alk.); <b>Denitrifikasi:</b> $\\text{NO}_3^-\\to\\text{N}_2(g)$." },
+  { id: 95, cpmk: 3, core: false, tag: "Stabil Kapur", q: "Mekanisme stabilisasi tanah lempung dengan kapur?", a: "$\\text{Ca}^{2+}$ tukar kation & flokulasi; pH tinggi picu <b>reaksi pozolanik</b> pengikat." },
+  { id: 96, cpmk: 3, core: true, tag: "Tanah Pirit", q: "Akibat galian mengekspos pirit ($4\\text{FeS}_2+15\\text{O}_2+14\\text{H}_2\\text{O}$)?", a: "Menghasilkan <b>keasaman tinggi ($16\\text{ H}^+$) & sulfat</b> yang melarutkan logam." },
+  { id: 97, cpmk: 3, core: true, tag: "Hukum Darcy", q: "Rumus debit Darcy $q$ dan kecepatan rata-rata air pori $v$?", a: "$q = K \\cdot i$, sehingga <b>$v = \\frac{K \\cdot i}{n_e}$</b> ($n_e=$ porositas efektif)." },
+  { id: 98, cpmk: 3, core: true, tag: "Karbonasi x", q: "$x=k\\sqrt{t}$ dengan $k=4\\text{ mm}/\\sqrt{\\text{th}}$, $t=25\\text{ th}$, selimut $30\\text{ mm}$. Sisa?", a: "$x=4\\times\\sqrt{25}=20\\text{ mm} \\Rightarrow$ Sisa ke tulangan $=30-20 =$ <b>10 mm</b>." },
+  { id: 99, cpmk: 3, core: false, tag: "Sulfat & ASR", q: "Beda serangan sulfat eksternal vs ASR pada beton?", a: "<b>Sulfat:</b> bentuk etringit/gipsum; <b>ASR:</b> alkali + silika agregat bentuk gel mengembang." },
   { id: 100, cpmk: 3, core: false, tag: "Biogenik", q: "Penyebab korosi biogenik mahkota pipa limbah?", a: "Zona anaerob bentuk $\\text{H}_2\\text{S}\\uparrow$; di mahkota lembap $\\text{H}_2\\text{S}+2\\text{O}_2\\to\\text{H}_2\\text{SO}_4$." }
+];
+
+window.CHEATSHEET_FUNDAMENTALS = [
+  {
+    page: 1,
+    title: 'INTI FUNDAMENTAL 1 • KESETIMBANGAN & LE CHATELIER',
+    lines: [
+      '<b>Tetapan:</b> $K_c = \\frac{[C]^c[D]^d}{[A]^a[B]^b}$ (hanya fase <i>aq</i> & <i>g</i>; abaikan <i>s</i> & <i>l</i>).',
+      '<b>Hubungan $K_p$ & $K_c$:</b> $K_p = K_c(RT)^{\\Delta n}$, $\\Delta n = \\Sigma n_{\\text{gas,prod}} - \\Sigma n_{\\text{gas,reak}}$, $R = 0{,}08206$.',
+      '<b>Arah Reaksi ($Q$ vs $K$):</b> $Q \\lt K \\rightarrow$ geser <b>kanan</b>; $Q = K \\rightarrow$ setimbang; $Q \\gt K \\rightarrow$ geser <b>kiri</b>.',
+      '<b>Manipulasi $K$:</b> Reaksi dibalik $\\rightarrow 1/K$; dikali $n \\rightarrow K^n$; dijumlah $\\rightarrow K_1 \\times K_2$.',
+      '<b>Le Châtelier:</b> $T \\uparrow \\rightarrow$ geser ke <b>endoterm</b> ($\\Delta H \\gt 0$); $P \\uparrow / V \\downarrow \\rightarrow$ geser ke <b>mol gas terkecil</b>; katalis hanya mempercepat tercapainya setimbang (tidak ubah $K$).'
+    ]
+  },
+  {
+    page: 1,
+    title: 'INTI FUNDAMENTAL 2 • TABEL MRS, KALSINASI & KARBONASI',
+    lines: [
+      '<b>Metode MRS:</b> Mula-mula $\\rightarrow$ Reaksi (pakai koefisien) $\\rightarrow$ Setimbang. Cek $x$ kecil jika $K \\lt 10^{-4}$.',
+      '<b>Kalsinasi Kapur:</b> $\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)$, $K_p = P_{\\text{CO}_2}$.',
+      '<b>Karbonasi Beton:</b> $\\text{Ca(OH)}_2 + \\text{CO}_2 \\rightarrow \\text{CaCO}_3 + \\text{H}_2\\text{O}$ (pH turun $12{,}5 \\rightarrow \\lt 9$, lapisan pasif baja hilang).',
+      '<b>Derajat Disosiasi:</b> $\\alpha = \\frac{\\text{mol bereaksi}}{\\text{mol mula-mula}}$; $P_{\\text{parsial}} = X_i P_{\\text{tot}}$.'
+    ]
+  },
+  {
+    page: 1,
+    title: 'INTI FUNDAMENTAL 3 • REDOKS, SEL VOLTA & NERNST',
+    lines: [
+      '<b>Katoda vs Anoda:</b> <b>KRAO</b> (Katoda = Reduksi, Anoda = Oksidasi). Elektron mengalir <b>Anoda $\\rightarrow$ Katoda</b>.',
+      '<b>Potensial Sel:</b> $E^\\circ_{\\text{sel}} = E^\\circ_{\\text{kat}} - E^\\circ_{\\text{an}}$. Spontan jika $E_{\\text{sel}} \\gt 0$ & $\\Delta G = -nFE_{\\text{sel}} \\lt 0$.',
+      '<b>Persamaan Nernst (298 K):</b> $E_{\\text{sel}} = E^\\circ_{\\text{sel}} - \\frac{0{,}0592}{n}\\log Q$; saat setimbang $E=0 \\Rightarrow \\log K = \\frac{nE^\\circ}{0{,}0592}$.',
+      '<b>Faraday:</b> $w = \\frac{e \\cdot i \\cdot t}{96.485} = \\frac{M_r \\cdot i \\cdot t}{n \\cdot 96.485}$; $1\\text{ F} = 96.485\\text{ C/mol }e^-$.'
+    ]
+  },
+  {
+    page: 2,
+    title: 'INTI FUNDAMENTAL 4 • KOROSI BAJA & PROTEKSI KATODIK',
+    lines: [
+      '<b>Anoda Korban (Sacrificial):</b> Pilih logam dengan $E^\\circ$ <b>lebih negatif</b> dari Fe ($-0{,}44\\text{ V}$): Mg ($-2{,}37$), Al ($-1{,}66$), Zn ($-0{,}76$).',
+      '<b>Bahaya Cu-Fe:</b> $E^\\circ_{\\text{Cu}} = +0{,}34\\text{ V} \\gt E^\\circ_{\\text{Fe}} \\rightarrow$ Fe jadi anoda dan hancur cepat (korosi galvanik).',
+      '<b>Korosi Beton & Spalling:</b> $\\text{Cl}^-$ menembus lapisan pasif tanpa turunkan pH; karat $\\text{Fe(OH)}_3$ mengembang $2$–$6\\times$ $\\rightarrow$ beton retak.',
+      '<b>ICCP:</b> Arus paksa DC dipakai untuk struktur besar/jembatan yang butuh kontrol presisi.'
+    ]
+  },
+  {
+    page: 2,
+    title: 'INTI FUNDAMENTAL 5 • KUALITAS AIR, BOD, COD & JAR TEST',
+    lines: [
+      '<b>Skala pH & Alkalinitas:</b> $\\text{pH} = -\\log[\\text{H}^+]$; beda 1 satuan pH $= 10\\times$ $[\\text{H}^+]$. Alkalinitas ($\\text{HCO}_3^-$) = penyangga asam.',
+      '<b>DO & $\\text{BOD}_5$:</b> $\\text{BOD}_5 = \\frac{\\text{DO}_0 - \\text{DO}_5}{P}$, $P = \\frac{V_{\\text{sampel}}}{V_{\\text{botol}}}$. Suhu naik $\\rightarrow$ kelarutan $\\text{O}_2$ (DO) turun.',
+      '<b>COD vs BOD:</b> COD (oksidator kuat $\\text{K}_2\\text{Cr}_2\\text{O}_7$) selalu $\\ge$ BOD (biologis).',
+      '<b>Koagulasi (Jar Test):</b> Tawas $\\text{Al}_2(\\text{SO}_4)_3$ netralkan muatan koloid negatif $\\rightarrow$ flok mengendap; butuh alkalinitas cukup.'
+    ]
+  },
+  {
+    page: 2,
+    title: 'INTI FUNDAMENTAL 6 • HIDROGEOLOGI & DURABILITAS BETON',
+    lines: [
+      '<b>Hukum Darcy:</b> $q = K \\cdot i$ (fluks Darcy), kecepatan pori rata-rata $v = \\frac{K \\cdot i}{n_e}$ ($n_e$ = porositas efektif).',
+      '<b>Laju Karbonasi:</b> $x = k\\sqrt{t}$ ($x$ kedalaman mm, $t$ tahun). Sisa selimut $= d_{\\text{selimut}} - x$.',
+      '<b>Serangan Sulfat vs ASR:</b> $\\text{SO}_4^{2-}$ bentuk etringit/gipsum (ekspansi); ASR = alkali semen + silika agregat reaktif bentuk gel mengembang.',
+      '<b>Tanah Sulfat Masam & Biogenik:</b> Pirit ($\\text{FeS}_2$) + $\\text{O}_2$ $\\rightarrow \\text{H}_2\\text{SO}_4$ (pH $\\lt 3{,}5$); pipa limbah anaerob hasilkan $\\text{H}_2\\text{S} \\rightarrow \\text{H}_2\\text{SO}_4$ di mahkota pipa.'
+    ]
+  }
 ];
 
 </script>
@@ -8854,8 +8973,19 @@ window.CHEATSHEET_ITEMS = [
     });
   }
 
+  function fmtMd(s) {
+    return String(s || '').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  }
+
+  function renderFundBox(box) {
+    const lines = (box.lines || []).map(l => `<div class="a4-fbox-line">${fmtMd(l)}</div>`).join('');
+    return `<div class="a4-fbox"><div class="a4-fbox-title">${fmtMd(box.title)}</div>${lines}</div>`;
+  }
+
   function renderItemHTML(it, isHit, isMobile) {
     const num = String(it.id).padStart(2, '0');
+    const q = fmtMd(it.q);
+    const a = fmtMd(it.a);
     if (isMobile) {
       return `
         <div class="cs-mcard${isHit ? ' cs-hit' : ''}" data-cpmk="${it.cpmk}">
@@ -8863,21 +8993,22 @@ window.CHEATSHEET_ITEMS = [
             <span class="tag tag-accent">#${num} · CPMK ${it.cpmk}</span>
             <span class="tag">${it.tag}</span>
           </div>
-          <div style="margin-bottom:4px">${it.q}</div>
-          <div style="color:#3DDC97"><strong>Jawab:</strong> ${it.a}</div>
+          <div style="margin-bottom:4px">${q}</div>
+          <div style="color:#3DDC97"><strong>Jawab:</strong> ${a}</div>
         </div>`;
     }
-    return `<div class="cs-item${isHit ? ' cs-hit' : ''}" data-cpmk="${it.cpmk}"><span class="cs-no">${num}.</span><span class="cs-tag">[${it.tag}]</span> ${it.q} <span class="cs-ans">→ ${it.a}</span></div>`;
+    return `<div class="cs-item${isHit ? ' cs-hit' : ''}" data-cpmk="${it.cpmk}"><span class="cs-no">${num}.</span><span class="cs-tag">[${it.tag}]</span> ${q} <span class="cs-ans">→ ${a}</span></div>`;
   }
 
   function fitSheet(sheet) {
     if (!sheet || sheet.classList.contains('hidden')) return;
     const cols = sheet.querySelector('.a4-cols');
     if (!cols) return;
-    let pt = 6.5;
+    let pt = 7.4;
     while (pt >= 5.3) {
       sheet.style.setProperty('--cs-font-pt', `${pt.toFixed(1)}pt`);
-      sheet.style.setProperty('--cs-lh', pt >= 6.0 ? '1.16' : '1.12');
+      sheet.style.setProperty('--cs-lh', pt >= 6.4 ? '1.18' : pt >= 5.9 ? '1.15' : '1.12');
+      sheet.style.setProperty('--cs-fbox-pt', `${Math.max(5.2, pt - 0.5).toFixed(1)}pt`);
       if (cols.scrollWidth <= cols.clientWidth + 3 && sheet.scrollHeight <= sheet.clientHeight + 2) {
         break;
       }
@@ -8912,9 +9043,14 @@ window.CHEATSHEET_ITEMS = [
       const list1 = items.slice(0, splitAt);
       const list2 = items.slice(splitAt);
       document.getElementById('cs-cols-1').innerHTML = list1.map(it => renderItemHTML(it, isHit, false)).join('');
+      const funds = window.CHEATSHEET_FUNDAMENTALS || [];
+      const f1 = document.getElementById('cs-fund-1');
+      if (f1) f1.innerHTML = funds.filter(f => f.page === 1).map(renderFundBox).join('');
       if (list2.length > 0) {
         p2.classList.remove('hidden');
         document.getElementById('cs-cols-2').innerHTML = list2.map(it => renderItemHTML(it, isHit, false)).join('');
+        const f2 = document.getElementById('cs-fund-2');
+        if (f2) f2.innerHTML = funds.filter(f => f.page === 2).map(renderFundBox).join('');
       } else {
         p2.classList.add('hidden');
       }
@@ -8922,7 +9058,9 @@ window.CHEATSHEET_ITEMS = [
 
     // Mobile cards
     if (mobWrap) {
-      mobWrap.innerHTML = items.map(it => renderItemHTML(it, isHit, true)).join('');
+      const funds = window.CHEATSHEET_FUNDAMENTALS || [];
+      const fundHtml = `<div class="a4-fund-grid" style="margin-bottom:12px">${funds.map(renderFundBox).join('')}</div>`;
+      mobWrap.innerHTML = fundHtml + items.map(it => renderItemHTML(it, isHit, true)).join('');
     }
 
     if (window.renderMathInElement) {
