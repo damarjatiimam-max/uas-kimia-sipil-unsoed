@@ -635,7 +635,7 @@ html, body {
   font-family: 'IBM Plex Sans', sans-serif;
   font-size: var(--cs-font-pt, 6.1pt);
   line-height: var(--cs-lh, 1.16);
-  padding: 0.9px 0 1.2px;
+  padding: var(--cs-pad, 1px) 0 calc(var(--cs-pad, 1px) + 0.3px);
   border-bottom: 0.25pt solid #E2E8F0;
   color: #0F172A;
 }
@@ -1070,6 +1070,30 @@ html, body {
   text-decoration: underline;
 }
 
+.a4-pat-strip {
+  flex-shrink: 0;
+  border: 0.7px solid #d97706;
+  background: #fffbeb;
+  border-radius: 1.2mm;
+  padding: 1.1mm 1.5mm;
+  margin-top: 1.2mm;
+  font-size: var(--cs-fbox-pt, 5.8pt);
+  line-height: 1.15;
+  color: #0f172a;
+}
+.a4-pat-title {
+  font-weight: 800;
+  font-size: calc(var(--cs-fbox-pt, 5.8pt) + 0.2pt);
+  color: #92400e;
+  margin-bottom: 0.5mm;
+}
+.a4-pat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 2.5mm;
+  row-gap: 0.45mm;
+}
+
 @media print {
   @page { size: A4 portrait; margin: 0; }
   html, body {
@@ -1125,6 +1149,21 @@ html, body {
     gap: 1.8mm !important;
     margin-top: 1.5mm !important;
     padding-top: 1.5mm !important;
+  }
+  .a4-pat-strip {
+    display: block !important;
+    border: 0.7px solid #d97706 !important;
+    background: #fffbeb !important;
+    padding: 1.1mm 1.5mm !important;
+    margin-top: 1.2mm !important;
+    font-size: var(--cs-fbox-pt, 5.8pt) !important;
+    line-height: 1.15 !important;
+  }
+  .a4-pat-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    column-gap: 2.5mm !important;
+    row-gap: 0.45mm !important;
   }
   .a4-fbox {
     font-size: var(--cs-fbox-pt, 5.8pt) !important;
@@ -1715,6 +1754,7 @@ html, body {
                 <span>R = 0,08206 L·atm/mol·K · F = 96.485 C/mol · 298 K: 0,0592/n</span>
               </div>
               <div class="a4-cols" id="cs-cols-1"></div>
+              <div class="a4-pat-strip" id="cs-pat-1"></div>
               <div class="a4-fund-grid" id="cs-fund-1"></div>
             </div>
             <div class="a4-sheet" id="cs-page-2">
@@ -1723,6 +1763,7 @@ html, body {
                 <span>E°sel = E°kat - E°an · ΔG° = -nFE° · x = k√t · v = Ki/ne</span>
               </div>
               <div class="a4-cols" id="cs-cols-2"></div>
+              <div class="a4-pat-strip" id="cs-pat-2"></div>
               <div class="a4-fund-grid" id="cs-fund-2"></div>
             </div>
           </div>
@@ -9343,6 +9384,33 @@ window.CHEATSHEET_FUNDAMENTALS = [
   }
 ];
 
+window.CHEATSHEET_PATOKAN = [
+  {
+    page: 1,
+    title: '🚨 PATOKAN ANTI-LUPA HAL. 1 • CPMK 1 & 2',
+    items: [
+      '<b>1. Suhu Wajib Kelvin:</b> $T(\\text{K}) = T(^\\circ\\text{C}) + 273{,}15$ (jangan pakai $^\\circ\\text{C}$ di $K_p$/Nernst).',
+      '<b>2. Dua Nilai $R$:</b> $0{,}08206$ untuk $K_p$; $8{,}314\\text{ J/mol}\\cdot\\text{K}$ hanya untuk energi ($\\Delta G^\\circ$).',
+      '<b>3. Mol $\\to$ Molaritas:</b> Selalu bagi volume ($M = n/V$) sebelum masuk $K_c$, $Q_c$, atau MRS.',
+      '<b>4. Coret $(s)$ & $(l)$:</b> Padatan/cairan murni aktivitas $= 1$; $\\Delta n_{\\text{gas}}$ hanya hitung fase $(g)$.',
+      '<b>5. Gas Inert & Katalis:</b> Inert pada $V$ tetap $\\to$ diam; $P$ tetap $\\to$ ke mol gas terbanyak. Hanya <b>suhu $T$</b> ubah $K$!',
+      '<b>6. $E^\\circ$ Intensif:</b> DILARANG kalikan $E^\\circ$ dengan koefisien! Zat teroksidasi = <b>Reduktor</b>.'
+    ]
+  },
+  {
+    page: 2,
+    title: '🚨 PATOKAN ANTI-LUPA HAL. 2 • CPMK 2 & 3',
+    items: [
+      '<b>7. $\\Delta G^\\circ$ & $\\log_{10}$:</b> Hasil $-nFE^\\circ$ masih <b>Joule</b> $\\to$ bagi $1.000$ untuk kJ! Nernst $0{,}0592/n$ pakai $\\log_{10}$.',
+      '<b>8. Anoda Korban Baja:</b> Pilih $E^\\circ \\lt -0{,}44\\text{ V}$ (Mg/Al/Zn). Menempelkan Cu ($+0{,}34\\text{ V}$) merusak baja!',
+      '<b>9. Skala pH & Klorin:</b> Beda $1$ pH $= 10\\times [\\text{H}^+]$ (pH 5 vs 7 $= 100\\times$). Klorinasi paling ampuh di <b>pH rendah</b> ($\\text{HOCl}$).',
+      '<b>10. Uji $\\text{BOD}_5$:</b> Wajib bagi fraksi $P = V_{\\text{sampel}}/V_{\\text{botol}}$ (misal $10/300 \\Rightarrow \\times 30$). Selalu $\\text{COD} \\ge \\text{BOD}$.',
+      '<b>11. Beban Massa TSS:</b> Ubah menit $\\to$ detik ($\\times 60$), lalu bagi $1.000$ untuk ubah $\\text{mg} \\to \\text{g}$.',
+      '<b>12. Darcy & Karbonasi:</b> Kecepatan pori $v = Ki / n_e$ (<b>dibagi</b> $n_e$, bukan dikali!). Cek ditanya $x$ atau sisa $d - x$.'
+    ]
+  }
+];
+
 </script>
   <script>
 // 2-Page A4 Bolak-Balik Auto-Fit Cheat Sheet + Mobile Reader
@@ -9392,19 +9460,49 @@ window.CHEATSHEET_FUNDAMENTALS = [
     return `<div class="cs-item${isHit ? ' cs-hit' : ''}" data-cpmk="${it.cpmk}"><span class="cs-no">${num}.</span><span class="cs-tag">[${it.tag}]</span> ${q} <span class="cs-ans">→ ${a}</span></div>`;
   }
 
+  function renderPatStrip(p) {
+    if (!p) return '';
+    const items = (p.items || []).map(it => `<div>${fmtMd(it)}</div>`).join('');
+    return `<div class="a4-pat-title">${fmtMd(p.title)}</div><div class="a4-pat-grid">${items}</div>`;
+  }
+
   function fitSheet(sheet) {
     if (!sheet || sheet.classList.contains('hidden')) return;
     const cols = sheet.querySelector('.a4-cols');
     if (!cols) return;
-    let pt = 7.4;
+    const fits = () => cols.scrollWidth <= cols.clientWidth + 1 && sheet.scrollHeight <= sheet.clientHeight + 1;
+
+    // Pass 1: find largest font-size from 9.0pt down to 5.3pt
+    let pt = 9.0;
+    sheet.style.setProperty('--cs-lh', '1.16');
+    sheet.style.setProperty('--cs-pad', '1px');
     while (pt >= 5.3) {
-      sheet.style.setProperty('--cs-font-pt', `${pt.toFixed(1)}pt`);
-      sheet.style.setProperty('--cs-lh', pt >= 6.4 ? '1.18' : pt >= 5.9 ? '1.15' : '1.12');
-      sheet.style.setProperty('--cs-fbox-pt', `${Math.max(5.2, pt - 0.5).toFixed(1)}pt`);
-      if (cols.scrollWidth <= cols.clientWidth + 1 && sheet.scrollHeight <= sheet.clientHeight + 1) {
+      sheet.style.setProperty('--cs-font-pt', `${pt.toFixed(2)}pt`);
+      sheet.style.setProperty('--cs-fbox-pt', `${Math.max(5.2, Math.min(7.0, pt - 0.5)).toFixed(2)}pt`);
+      if (fits()) break;
+      pt -= 0.05;
+    }
+
+    // Pass 2: expand line-height & item padding to fill remaining vertical gap
+    let lh = 1.16;
+    while (lh <= 1.42) {
+      const next = lh + 0.02;
+      sheet.style.setProperty('--cs-lh', next.toFixed(2));
+      if (!fits()) {
+        sheet.style.setProperty('--cs-lh', lh.toFixed(2));
         break;
       }
-      pt -= 0.1;
+      lh = next;
+    }
+    let pad = 1.0;
+    while (pad <= 3.2) {
+      const next = pad + 0.2;
+      sheet.style.setProperty('--cs-pad', `${next.toFixed(1)}px`);
+      if (!fits()) {
+        sheet.style.setProperty('--cs-pad', `${pad.toFixed(1)}px`);
+        break;
+      }
+      pad = next;
     }
   }
 
@@ -9435,12 +9533,17 @@ window.CHEATSHEET_FUNDAMENTALS = [
       const list1 = items.slice(0, splitAt);
       const list2 = items.slice(splitAt);
       document.getElementById('cs-cols-1').innerHTML = list1.map(it => renderItemHTML(it, isHit, false)).join('');
+      const pats = window.CHEATSHEET_PATOKAN || [];
+      const pat1 = document.getElementById('cs-pat-1');
+      if (pat1) pat1.innerHTML = renderPatStrip(pats.find(p => p.page === 1));
       const funds = window.CHEATSHEET_FUNDAMENTALS || [];
       const f1 = document.getElementById('cs-fund-1');
       if (f1) f1.innerHTML = funds.filter(f => f.page === 1).map(renderFundBox).join('');
       if (list2.length > 0) {
         p2.classList.remove('hidden');
         document.getElementById('cs-cols-2').innerHTML = list2.map(it => renderItemHTML(it, isHit, false)).join('');
+        const pat2 = document.getElementById('cs-pat-2');
+        if (pat2) pat2.innerHTML = renderPatStrip(pats.find(p => p.page === 2));
         const f2 = document.getElementById('cs-fund-2');
         if (f2) f2.innerHTML = funds.filter(f => f.page === 2).map(renderFundBox).join('');
       } else {
