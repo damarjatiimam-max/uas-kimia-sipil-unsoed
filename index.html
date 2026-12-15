@@ -662,7 +662,7 @@ html, body {
 }
 .cs-mcard.cs-hit { border-color: var(--angle); }
 
-@media (max-width: 1023px) {
+@media screen and (max-width: 1023px) {
   .app-shell { flex-direction: column; }
   .sidebar {
     width: 100%;
@@ -699,7 +699,7 @@ html, body {
   .grid-3, .grid-2, .cbt-layout, .lab-grid, .video-studio-layout { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media screen and (max-width: 640px) {
   .nav-list { grid-template-columns: repeat(6, 1fr); gap: 4px; }
   .nav-btn { grid-column: span 2; font-size: 10.5px; padding: 6px 4px; }
   .nav-btn[data-route="materi"],
@@ -767,21 +767,7 @@ html, body {
   .cmp-table { font-size: 11.5px; display: block; width: 100%; overflow-x: auto; }
 }
 
-@media print {
-  @page { size: A4 portrait; margin: 0; }
-  html, body { background: #FFFFFF !important; color: #0F172A !important; overflow: visible !important; }
-  .sidebar, .view-header, .cs-toolbar, .cs-mobile-list, .view:not(#view-cheatsheet) { display: none !important; }
-  .app-shell, .main-content, #view-cheatsheet, .a4-scroll-wrap, .a4-pages {
-    display: block !important; width: 100% !important; max-width: none !important;
-    padding: 0 !important; margin: 0 !important; overflow: visible !important;
-  }
-  .a4-sheet {
-    width: 210mm !important; height: 297mm !important; margin: 0 !important;
-    box-shadow: none !important; border-radius: 0 !important;
-    page-break-after: always; break-after: page;
-  }
-  .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
-}
+/* (print rules moved to end of file) */
 
 /* Cheat Sheet Fundamental Boxes */
 .a4-fund-grid {
@@ -817,23 +803,27 @@ html, body {
 .a4-fbox-line:last-child {
   margin-bottom: 0;
 }
-@media (max-width: 900px) {
-  .a4-fund-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    margin-top: 10px;
-    padding-top: 10px;
-  }
-  .a4-fbox {
-    font-size: 12px;
-    line-height: 1.45;
-    padding: 8px 10px;
-  }
-  .a4-fbox-title {
-    font-size: 12.5px;
-    margin-bottom: 4px;
-    padding-bottom: 3px;
-  }
+.cs-mobile-list .a4-fund-grid {
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+.cs-mobile-list .a4-fbox {
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 9px 11px;
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.cs-mobile-list .a4-fbox-title {
+  font-size: 13px;
+  color: var(--accent);
+  border-bottom-color: var(--line);
+  margin-bottom: 5px;
+  padding-bottom: 4px;
 }
 
 /* Materi & Persamaan Fundamental */
@@ -987,11 +977,11 @@ html, body {
   font-size: 13.5px;
   overflow-x: auto;
 }
-@media (max-width: 1023px) {
+@media screen and (max-width: 1023px) {
   .mat-const-grid { grid-template-columns: repeat(2, 1fr); }
   .mat-calc-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 640px) {
+@media screen and (max-width: 640px) {
   .mat-const-grid { grid-template-columns: 1fr; }
   .mat-calc-inputs { grid-template-columns: 1fr; }
 }
@@ -1038,8 +1028,76 @@ html, body {
   border-radius: 4px;
   color: var(--ink);
 }
-@media (max-width: 1023px) {
+@media screen and (max-width: 1023px) {
   .mat-patokan-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body {
+    width: 210mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .sidebar, .view-header, .cs-toolbar, .cs-mobile-list, .view:not(#view-cheatsheet) {
+    display: none !important;
+  }
+  .app-shell, .main-content, #view-cheatsheet, .a4-scroll-wrap, .a4-pages {
+    display: block !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  .a4-sheet {
+    width: 210mm !important;
+    height: 296.5mm !important;
+    padding: 4mm 4.8mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .a4-cols {
+    flex: 1 !important;
+    column-count: 3 !important;
+    column-gap: 2.4mm !important;
+    column-rule: 0.3pt solid #CBD5E1 !important;
+    column-fill: balance !important;
+    overflow: hidden !important;
+  }
+  .a4-fund-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 1.8mm !important;
+    margin-top: 1.5mm !important;
+    padding-top: 1.5mm !important;
+  }
+  .a4-fbox {
+    font-size: var(--cs-fbox-pt, 5.8pt) !important;
+    line-height: 1.15 !important;
+    padding: 1.2mm 1.5mm !important;
+  }
+  .a4-fbox-title {
+    font-size: calc(var(--cs-fbox-pt, 5.8pt) + 0.3pt) !important;
+    margin-bottom: 0.7mm !important;
+    padding-bottom: 0.5mm !important;
+  }
 }
 
 </style>
@@ -9293,7 +9351,7 @@ window.CHEATSHEET_FUNDAMENTALS = [
       sheet.style.setProperty('--cs-font-pt', `${pt.toFixed(1)}pt`);
       sheet.style.setProperty('--cs-lh', pt >= 6.4 ? '1.18' : pt >= 5.9 ? '1.15' : '1.12');
       sheet.style.setProperty('--cs-fbox-pt', `${Math.max(5.2, pt - 0.5).toFixed(1)}pt`);
-      if (cols.scrollWidth <= cols.clientWidth + 3 && sheet.scrollHeight <= sheet.clientHeight + 2) {
+      if (cols.scrollWidth <= cols.clientWidth + 1 && sheet.scrollHeight <= sheet.clientHeight + 1) {
         break;
       }
       pt -= 0.1;
@@ -9364,6 +9422,14 @@ window.CHEATSHEET_FUNDAMENTALS = [
 
   window.CheatSheet = {
     onShow() {
+      window.addEventListener('beforeprint', () => {
+        if (viewMode !== 'a4') {
+          viewMode = 'a4';
+          render();
+        } else {
+          fitA4Pages();
+        }
+      });
       render();
     },
     init() {
@@ -9373,7 +9439,15 @@ window.CHEATSHEET_FUNDAMENTALS = [
           document.querySelectorAll('#cs-filters .seg-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           filterMode = btn.dataset.csf;
+          window.addEventListener('beforeprint', () => {
+        if (viewMode !== 'a4') {
+          viewMode = 'a4';
           render();
+        } else {
+          fitA4Pages();
+        }
+      });
+      render();
         };
       });
       document.querySelectorAll('#cs-view-mode .seg-btn').forEach(btn => {
@@ -9382,7 +9456,15 @@ window.CHEATSHEET_FUNDAMENTALS = [
           document.querySelectorAll('#cs-view-mode .seg-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           viewMode = btn.dataset.csv;
+          window.addEventListener('beforeprint', () => {
+        if (viewMode !== 'a4') {
+          viewMode = 'a4';
           render();
+        } else {
+          fitA4Pages();
+        }
+      });
+      render();
         };
       });
       const searchEl = document.getElementById('cs-search');
@@ -9394,10 +9476,26 @@ window.CHEATSHEET_FUNDAMENTALS = [
         printBtn.onclick = () => {
           viewMode = 'a4';
           document.querySelectorAll('#cs-view-mode .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.csv === 'a4'));
+          window.addEventListener('beforeprint', () => {
+        if (viewMode !== 'a4') {
+          viewMode = 'a4';
           render();
+        } else {
+          fitA4Pages();
+        }
+      });
+      render();
           setTimeout(() => window.print(), 250);
         };
       }
+      window.addEventListener('beforeprint', () => {
+        if (viewMode !== 'a4') {
+          viewMode = 'a4';
+          render();
+        } else {
+          fitA4Pages();
+        }
+      });
       render();
     }
   };
