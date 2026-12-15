@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UAS Kimia Teknik Sipil — Simulasi CBT & Lab Interaktif</title>
+  <title>UAS Kimia Teknik Sipil — Simulasi CBT &amp; Lab Interaktif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -167,14 +167,8 @@ html, body {
   min-width: 0;
 }
 .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
-.q-stem .katex, .opt-btn .katex, .review-item .katex, .card p .katex, .ctrl-check .katex {
-  max-width: 100%;
-  display: inline-block;
-  overflow-x: auto;
-  overflow-y: hidden;
-  vertical-align: middle;
-}
-.katex .katex { overflow: visible; }
+.katex { white-space: normal; overflow: visible; }
+.katex .base { display: inline-block; white-space: nowrap; }
 
 .card {
   background: var(--surface);
@@ -568,6 +562,106 @@ html, body {
   background: rgba(255,122,26,0.1);
 }
 
+/* Cheat Sheet A4 Bolak-Balik */
+.cs-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.cs-toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cs-search {
+  flex: 1 1 220px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+.a4-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+.a4-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+.a4-sheet {
+  width: 210mm;
+  height: 297mm;
+  padding: 4mm 4.8mm;
+  background: #FFFFFF;
+  color: #0F172A;
+  border-radius: 3px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.a4-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1pt solid #0F172A;
+  padding-bottom: 1mm;
+  margin-bottom: 1.5mm;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 6.4pt;
+  color: #0F172A;
+  flex-shrink: 0;
+}
+.a4-cols {
+  flex: 1;
+  column-count: 3;
+  column-gap: 2.4mm;
+  column-rule: 0.3pt solid #CBD5E1;
+  column-fill: balance;
+  overflow: hidden;
+}
+.cs-item {
+  break-inside: avoid;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: var(--cs-font-pt, 6.1pt);
+  line-height: var(--cs-lh, 1.16);
+  padding: 0.9px 0 1.2px;
+  border-bottom: 0.25pt solid #E2E8F0;
+  color: #0F172A;
+}
+.cs-item .cs-no { font-family: 'IBM Plex Mono', monospace; font-weight: 700; margin-right: 2px; }
+.cs-item[data-cpmk="1"] .cs-no { color: #C2410C; }
+.cs-item[data-cpmk="2"] .cs-no { color: #1D4ED8; }
+.cs-item[data-cpmk="3"] .cs-no { color: #047857; }
+.cs-item .cs-tag { font-weight: 700; color: #334155; margin-right: 2px; }
+.cs-item .cs-ans { font-weight: 600; color: #020617; }
+.cs-item .katex { font-size: 1em; color: #0F172A; }
+.cs-item.cs-hit { background: #FEF08A; }
+
+.cs-mobile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cs-mcard {
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 11px 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.cs-mcard.cs-hit { border-color: var(--angle); }
+
 @media (max-width: 1023px) {
   .app-shell { flex-direction: column; }
   .sidebar {
@@ -585,7 +679,7 @@ html, body {
   .brand, .sidebar-foot { display: none; }
   .nav-list {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 4px;
   }
   .nav-btn {
@@ -608,6 +702,14 @@ html, body {
 @media (max-width: 640px) {
   .nav-list { grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .nav-btn { font-size: 10.5px; padding: 6px 4px; }
+  .nav-btn[data-route="cheatsheet"] {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 6px;
+    background: rgba(255,122,26,0.1);
+    border-color: rgba(255,122,26,0.3);
+    color: var(--accent);
+  }
   .main-content { padding: 14px 12px 28px; }
   .card { padding: 13px 14px; }
   .hero { margin-bottom: 16px; }
@@ -656,6 +758,22 @@ html, body {
   .cmp-table { font-size: 11.5px; display: block; width: 100%; overflow-x: auto; }
 }
 
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { background: #FFFFFF !important; color: #0F172A !important; overflow: visible !important; }
+  .sidebar, .view-header, .cs-toolbar, .cs-mobile-list, .view:not(#view-cheatsheet) { display: none !important; }
+  .app-shell, .main-content, #view-cheatsheet, .a4-scroll-wrap, .a4-pages {
+    display: block !important; width: 100% !important; max-width: none !important;
+    padding: 0 !important; margin: 0 !important; overflow: visible !important;
+  }
+  .a4-sheet {
+    width: 210mm !important; height: 297mm !important; margin: 0 !important;
+    box-shadow: none !important; border-radius: 0 !important;
+    page-break-after: always; break-after: page;
+  }
+  .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -690,6 +808,10 @@ html, body {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5C8 8 6 11.2 6 14a6 6 0 0 0 12 0c0-2.8-2-6-6-11.5z"/></svg>
           <span>Lab Lingkungan</span>
         </button>
+        <button class="nav-btn" data-route="cheatsheet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          <span>Cheat Sheet A4</span>
+        </button>
       </nav>
       <div class="sidebar-foot">
         <div class="foot-label">ATURAN UJIAN eLDirU</div>
@@ -703,7 +825,7 @@ html, body {
         <header class="hero">
           <div class="eyebrow">PORTAL PERSIAPAN UAS • TEKNIK SIPIL UNSOED</div>
           <h2 class="hero-title">Pahami mekanisme kimianya dulu, lalu taklukkan 40 soal UAS per-CPMK.</h2>
-          <p class="hero-sub">Dirancang sesuai Kisi-Kisi Resmi Kimia Teknik Sipil: 15 soal Kesetimbangan Kimia, 15 soal Redoks &amp; Elektrokimia, dan 10 soal Kimia Lingkungan, dilengkapi laboratorium animasi interaktif.</p>
+          <p class="hero-sub">Dirancang sesuai Kisi-Kisi Resmi Kimia Teknik Sipil: 15 soal Kesetimbangan Kimia, 15 soal Redoks &amp; Elektrokimia, dan 10 soal Kimia Lingkungan, dilengkapi animasi cerita interaktif &amp; Cheat Sheet A4 100 soal.</p>
         </header>
 
         <div class="grid-3">
@@ -733,39 +855,39 @@ html, body {
               <p>Pahami bayangan dunia nyata &amp; analoginya dulu, lalu reaksi setara, baru rumus UAS + eksperimen langsung.</p>
             </div>
           </button>
-          <button class="quick-card" data-goto="simulasi" data-preset="full">
+          <button class="quick-card" data-goto="cheatsheet">
             <span class="q-num">02</span>
+            <div>
+              <strong>Cheat Sheet A4 Bolak-Balik (100 Soal + Jawaban)</strong>
+              <p>100 soal &amp; jawaban langsung padat 3 kolom tanpa ABC-an, siap cetak 2 halaman A4 depan–belakang.</p>
+            </div>
+          </button>
+          <button class="quick-card" data-goto="simulasi" data-preset="full">
+            <span class="q-num">03</span>
             <div>
               <strong>Simulasi UAS Gabungan (40 Soal · 50 Menit)</strong>
               <p>Format CBT lengkap dengan grid nomor, tandai ragu-ragu, timer hitung mundur, dan analisis skor per-CPMK.</p>
             </div>
           </button>
           <button class="quick-card" data-goto="simulasi">
-            <span class="q-num">03</span>
+            <span class="q-num">04</span>
             <div>
               <strong>Simulasi Per-CPMK (15 / 15 / 10 Soal)</strong>
               <p>Fokus latihan terpisah per sub-CPMK dengan Mode Ujian (timer) atau Mode Latihan (langsung cek jawaban &amp; pembahasan).</p>
             </div>
           </button>
           <button class="quick-card" data-goto="lab-kesetimbangan">
-            <span class="q-num">04</span>
+            <span class="q-num">05</span>
             <div>
               <strong>Lab Animasi Kesetimbangan &amp; Le Châtelier</strong>
-              <p>Ubah suhu, volume, atau konsentrasi secara langsung dan amati pergeseran $Q$ vs $K$ serta grafik laju &amp; konsentrasi.</p>
+              <p>Ubah suhu, volume, atau konsentrasi secara langsung dan amati pergeseran $Q$ vs $K$ serta grafik laju real-time.</p>
             </div>
           </button>
           <button class="quick-card" data-goto="lab-elektrokimia">
-            <span class="q-num">05</span>
+            <span class="q-num">06</span>
             <div>
               <strong>Lab Animasi Sel Volta &amp; Korosi Tulangan</strong>
               <p>Visualisasi aliran elektron, jembatan garam, serta simulasi proteksi katodik anoda korban pada beton bertulang.</p>
-            </div>
-          </button>
-          <button class="quick-card" data-goto="lab-lingkungan">
-            <span class="q-num">06</span>
-            <div>
-              <strong>Lab Animasi Kimia Lingkungan &amp; Durabilitas</strong>
-              <p>Simulasi uji jar koagulasi tawas, kurva kinetika $\text{BOD}(t)$, dan penetrasi karbonasi beton $x = k\sqrt{t}$.</p>
             </div>
           </button>
         </div>
@@ -915,7 +1037,6 @@ html, body {
               <button class="btn-ghost" id="eq-add-n2o4">+ Tambah $\text{N}_2\text{O}_4$</button>
               <button class="btn-ghost" id="eq-add-no2">+ Tambah $\text{NO}_2$</button>
               <button class="btn-ghost" id="eq-reset">↺ Reset</button>
-              <button class="btn-ghost" id="eq-reset">↺ Reset</button>
             </div>
             <label class="ctrl-check">
               <input type="checkbox" id="eq-cat" />
@@ -998,10 +1119,6 @@ html, body {
           </div>
           <div class="card lab-controls" id="env-ctrl-jartest">
             <div class="card-kicker">DOSIS TAWAS &amp; ALKALINITAS</div>
-            <label class="ctrl">
-              <span>Alkalinitas Awal: <strong id="jar-alk-val">35 mg/L</strong></span>
-              <input type="range" id="jar-alk" min="15" max="60" step="5" value="35" />
-            </label>
             <label class="ctrl">
               <span>Alkalinitas Awal: <strong id="jar-alk-val">35 mg/L</strong></span>
               <input type="range" id="jar-alk" min="15" max="60" step="5" value="35" />
@@ -1114,6 +1231,57 @@ html, body {
             <div class="transcript-box" id="v-transcript"></div>
           </div>
         </div>
+      </section>
+
+      <!-- CHEAT SHEET A4 -->
+      <section id="view-cheatsheet" class="view">
+        <header class="view-header">
+          <div class="eyebrow">CHEAT SHEET A4 BOLAK-BALIK • 100 SOAL + JAWABAN LANGSUNG</div>
+          <h2>Ringkasan 100 Soal &amp; Jawaban Langsung (Siap Cetak A4)</h2>
+          <p class="muted">Tanpa pilihan A–E, langsung soal + langkah hitung + jawaban akhir. Terkalibrasi otomatis agar muat padat di 2 halaman A4 depan–belakang.</p>
+        </header>
+
+        <div class="card cs-toolbar">
+          <div class="cs-toolbar-row">
+            <input type="search" id="cs-search" class="cs-search" placeholder="Cari topik, rumus, atau kata kunci (misal: Nernst, BOD5, pirit, Kp)..." />
+            <span class="muted" id="cs-count" style="font-size:12.5px">100 soal ditampilkan</span>
+            <button class="btn-primary" id="cs-print-btn">🖨️ Cetak / Simpan PDF (2 Hal A4)</button>
+          </div>
+          <div class="cs-toolbar-row">
+            <div class="seg-group" id="cs-filters">
+              <button class="seg-btn active" data-csf="all">Semua 100 Soal (2 Hal A4)</button>
+              <button class="seg-btn" data-csf="core">40 Soal Inti</button>
+              <button class="seg-btn" data-csf="1">CPMK 1 (38)</button>
+              <button class="seg-btn" data-csf="2">CPMK 2 (37)</button>
+              <button class="seg-btn" data-csf="3">CPMK 3 (25)</button>
+            </div>
+            <div class="seg-group" id="cs-view-mode">
+              <button class="seg-btn" data-csv="a4">📄 Kertas A4 Bolak-Balik</button>
+              <button class="seg-btn" data-csv="cards">📱 Mode Baca Nyaman</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="a4-scroll-wrap" id="cs-a4-wrap">
+          <div class="a4-pages">
+            <div class="a4-sheet" id="cs-page-1">
+              <div class="a4-head">
+                <strong>CHEAT SHEET UAS KIMIA TEKNIK SIPIL • HALAMAN 1 (DEPAN)</strong>
+                <span>R = 0,08206 L·atm/mol·K · F = 96.485 C/mol · 298 K: 0,0592/n</span>
+              </div>
+              <div class="a4-cols" id="cs-cols-1"></div>
+            </div>
+            <div class="a4-sheet" id="cs-page-2">
+              <div class="a4-head">
+                <strong>CHEAT SHEET UAS KIMIA TEKNIK SIPIL • HALAMAN 2 (BELAKANG)</strong>
+                <span>E°sel = E°kat - E°an · ΔG° = -nFE° · x = k√t · v = Ki/ne</span>
+              </div>
+              <div class="a4-cols" id="cs-cols-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-mobile-list hidden" id="cs-mobile-list"></div>
       </section>
     </main>
   </div>
@@ -8555,6 +8723,266 @@ window.EPISODES_DATA = [
 
 </script>
   <script>
+// 100 Direct Q&A Items for A4 Bolak-Balik Cheat Sheet (CPMK 1: 38, CPMK 2: 37, CPMK 3: 25)
+window.CHEATSHEET_ITEMS = [
+  // ==================== CPMK 1: KESETIMBANGAN KIMIA (1–38) ====================
+  { id: 1, cpmk: 1, core: true, tag: "Dinamis", q: "Ciri utama kesetimbangan dinamis?", a: "$v_{\\text{maju}} = v_{\\text{balik}} > 0$, perubahan makroskopis $=0$, komposisi tetap." },
+  { id: 2, cpmk: 1, core: false, tag: "Syarat", q: "Syarat sistem mencapai kesetimbangan?", a: "Sistem tertutup (tak ada materi keluar-masuk) dan suhu $T$ dijaga tetap." },
+  { id: 3, cpmk: 1, core: false, tag: "Konsentrasi", q: "Apakah $[\\text{reaktan}] = [\\text{produk}]$ saat setimbang?", a: "Tidak harus sama; yang sama adalah laju maju dan laju balik." },
+  { id: 4, cpmk: 1, core: false, tag: "Arah Awal", q: "Kesetimbangan dapat dicapai dari sisi mana?", a: "Dari reaktan murni, produk murni, atau campurannya pada $T$ sama." },
+  { id: 5, cpmk: 1, core: false, tag: "Homogen", q: "Contoh kesetimbangan homogen?", a: "Semua spesi 1 fase: $\\text{N}_2\\text{O}_4(g)\\rightleftharpoons 2\\text{NO}_2(g)$ atau ionisasi asam $(aq)$." },
+  { id: 6, cpmk: 1, core: true, tag: "Heterogen", q: "Ekspresi $K_p$ kalsinasi $\\text{CaCO}_3(s)\\rightleftharpoons\\text{CaO}(s)+\\text{CO}_2(g)$?", a: "Padatan murni aktivitas $=1 \\Rightarrow$ **$K_p = P_{\\text{CO}_2}$**." },
+  { id: 7, cpmk: 1, core: false, tag: "Fase K", q: "Spesi apa saja yang masuk ekspresi $K_c$?", a: "Hanya gas $(g)$ dan zat terlarut $(aq)$; padatan $(s)$ dan cairan murni $(l)$ tidak." },
+  { id: 8, cpmk: 1, core: false, tag: "Ekspresi Kc", q: "Tuliskan $K_c$ untuk $\\text{HF}(aq)+\\text{H}_2\\text{O}(l)\\rightleftharpoons\\text{H}_3\\text{O}^++\\text{F}^-$!", a: "$K_c = \\frac{[\\text{H}_3\\text{O}^+][\\text{F}^-]}{[\\text{HF}]}$ ($\\text{H}_2\\text{O}(l)$ diabaikan)." },
+  { id: 9, cpmk: 1, core: false, tag: "Ekspresi Kp", q: "Tuliskan $K_p$ untuk $2\\text{NO}(g)+\\text{O}_2(g)\\rightleftharpoons 2\\text{NO}_2(g)$!", a: "$K_p = \\frac{P_{\\text{NO}_2}^2}{P_{\\text{NO}}^2 \\cdot P_{\\text{O}_2}}$." },
+  { id: 10, cpmk: 1, core: false, tag: "Disosiasi", q: "Rumus derajat disosiasi $\\alpha$?", a: "$\\alpha = \\frac{\\text{mol terurai}}{\\text{mol mula-mula}}$ ($0\\le\\alpha\\le 1$; $\\alpha=0{,}25$ berarti $25\\%$ terurai)." },
+  { id: 11, cpmk: 1, core: true, tag: "Hitung α", q: "$\\text{N}_2\\text{O}_4\\rightleftharpoons 2\\text{NO}_2$: mol setimbang $3:2$. Hitung $\\alpha$!", a: "Misal $3a:2a$; terurai $=a$, awal $=3a+a=4a \\Rightarrow \\alpha = a/4a =$ **0,25**." },
+  { id: 12, cpmk: 1, core: false, tag: "Hitung α", q: "$2\\text{HI}\\rightleftharpoons\\text{H}_2+\\text{I}_2$: awal $0{,}8\\text{ M}$, setimbang $\\text{I}_2=0{,}0884\\text{ M}$. $\\alpha$?", a: "HI terurai $=2(0{,}0884)=0{,}1768\\text{ M} \\Rightarrow \\alpha = 0{,}1768/0{,}8 =$ **0,221**." },
+  { id: 13, cpmk: 1, core: false, tag: "Tekanan", q: "Hubungan tekanan parsial $P_i$ dan fraksi mol $y_i$?", a: "$P_i = y_i P_{\\text{tot}} = (n_i / n_{\\text{tot}}) P_{\\text{tot}}$; $P_{\\text{tot}} = \\sum P_i$." },
+  { id: 14, cpmk: 1, core: true, tag: "Kp vs Kc", q: "$\\text{CO}+\\text{Cl}_2\\rightleftharpoons\\text{COCl}_2$ pada $74^\\circ\\text{C}$ ($347{,}15\\text{ K}$), $K_c=216{,}05$. $K_p$?", a: "$\\Delta n=1-2=-1 \\Rightarrow K_p = 216{,}05/(0{,}08206\\times 347{,}15) =$ **7,58**." },
+  { id: 15, cpmk: 1, core: false, tag: "Kp vs Kc", q: "Kapan nilai $K_p = K_c$?", a: "Saat $\\Delta n_{\\text{gas}} = 0$ (contoh: $2\\text{HI}(g)\\rightleftharpoons\\text{H}_2(g)+\\text{I}_2(g)$)." },
+  { id: 16, cpmk: 1, core: false, tag: "Kp vs Kc", q: "Untuk $\\text{N}_2(g)+3\\text{H}_2(g)\\rightleftharpoons 2\\text{NH}_3(g)$, hubungan $K_p$ & $K_c$?", a: "$\\Delta n = 2-4 = -2 \\Rightarrow K_p = K_c(RT)^{-2}$." },
+  { id: 17, cpmk: 1, core: false, tag: "Makna K", q: "Arti $K \\gg 1$ vs $K \\ll 1$?", a: "$K \\gg 1$: produk lebih disukai; $K \\ll 1$: reaktan lebih disukai." },
+  { id: 18, cpmk: 1, core: false, tag: "Balik K", q: "Jika reaksi berkonstanta $K$ dibalik arahnya, $K_{\\text{baru}}$?", a: "$K_{\\text{baru}} = 1/K$." },
+  { id: 19, cpmk: 1, core: false, tag: "Kali K", q: "Jika semua koefisien reaksi dikali $n$, $K_{\\text{baru}}$?", a: "$K_{\\text{baru}} = K^n$ (jika dibagi $2$, $K_{\\text{baru}} = \\sqrt{K}$)." },
+  { id: 20, cpmk: 1, core: true, tag: "Ubah K", q: "$\\text{N}_2\\text{O}_4\\rightleftharpoons 2\\text{NO}_2$ ($K=4{,}63\\times 10^{-3}$). Hitung $K$ untuk $\\text{NO}_2\\rightleftharpoons\\frac{1}{2}\\text{N}_2\\text{O}_4$!", a: "Dibalik & bagi 2: $K_{\\text{baru}} = 1/\\sqrt{4{,}63\\times 10^{-3}} =$ **14,7**." },
+  { id: 21, cpmk: 1, core: true, tag: "Total K", q: "$\\text{N}_2+\\text{O}_2\\rightleftharpoons 2\\text{NO}$ ($K_1=4{,}3\\times 10^{-25}$), $2\\text{NO}+\\text{O}_2\\rightleftharpoons 2\\text{NO}_2$ ($K_2=6{,}4\\times 10^9$). $K_{\\text{tot}}$?", a: "Dijumlahkan: $K_{\\text{tot}} = K_1 \\times K_2 = (4{,}3\\times 10^{-25})(6{,}4\\times 10^9) =$ **$2{,}75\\times 10^{-15}$**." },
+  { id: 22, cpmk: 1, core: false, tag: "Kuosien Q", q: "Aturan arah reaksi dari $Q$ vs $K$?", a: "$Q<K$: ke kanan; $Q=K$: setimbang; $Q>K$: ke kiri." },
+  { id: 23, cpmk: 1, core: true, tag: "Hitung Q", q: "$\\text{CH}_4+2\\text{H}_2\\text{S}\\rightleftharpoons\\text{CS}_2+4\\text{H}_2$ ($K_c=0{,}036$). $[\\text{CH}_4]=[\\text{CS}_2]=4\\text{ M}$, $[\\text{H}_2\\text{S}]=[\\text{H}_2]=8\\text{ M}$. Arah?", a: "$Q_c = \\frac{4\\times 8^4}{4\\times 8^2} = 64 > K_c \\Rightarrow$ **ke kiri**." },
+  { id: 24, cpmk: 1, core: true, tag: "MRS HI", q: "$4\\text{ mol HI}$ dalam $5\\text{ L}$, setimbang $0{,}442\\text{ mol I}_2$ ($2\\text{HI}\\rightleftharpoons\\text{H}_2+\\text{I}_2$). $K_c$?", a: "$[\\text{I}_2]=0{,}0884\\text{ M}$, $[\\text{HI}]=0{,}8-2(0{,}0884)=0{,}6232\\text{ M} \\Rightarrow K_c = (0{,}0884/0{,}6232)^2 =$ **0,0201**." },
+  { id: 25, cpmk: 1, core: true, tag: "MRS HF", q: "$\\text{H}_2+\\text{F}_2\\rightleftharpoons 2\\text{HF}$ ($K_c=115$). Awal semua $2{,}0\\text{ M}$. $[\\text{HF}]_{\\text{eq}}$?", a: "$\\frac{2+2x}{2-x}=\\sqrt{115}=10{,}724 \\Rightarrow x=1{,}528 \\Rightarrow [\\text{HF}]=2+2(1{,}528)=$ **5,06 M**." },
+  { id: 26, cpmk: 1, core: false, tag: "MRS Kuadrat", q: "$\\text{Br}_2\\rightleftharpoons 2\\text{Br}$ ($K_c=1{,}1\\times 10^{-3}$). Awal $[\\text{Br}_2]=0{,}063$, $[\\text{Br}]=0{,}012$. Pilih akar $x$?", a: "$Q_c=2{,}29\\times 10^{-3}>K_c$ (ke kiri). Pilih akar $x=0{,}001779\\text{ M}$ agar $[\\text{Br}]>0$." },
+  { id: 27, cpmk: 1, core: true, tag: "Padatan", q: "$\\text{C}(s)+\\text{H}_2\\text{O}(g)\\rightleftharpoons\\text{CO}(g)+\\text{H}_2(g)$: jika $\\text{C}(s)$ ditambah, $[\\text{CO}]$?", a: "**Tetap**, karena padatan murni aktivitas $=1$ (selama $\\text{C}(s)$ sudah ada)." },
+  { id: 28, cpmk: 1, core: false, tag: "Ambil CO", q: "Pada reaksi no. 27, jika $\\text{CO}(g)$ diambil dari wadah, arah geser?", a: "$Q$ mengecil ($Q<K$) $\\Rightarrow$ **bergeser ke kanan**, $[\\text{H}_2\\text{O}]$ berkurang." },
+  { id: 29, cpmk: 1, core: true, tag: "Kompresi", q: "Saat volume diperkecil ($T$ tetap), $2\\text{PbS}(s)+3\\text{O}_2(g)\\rightleftharpoons 2\\text{PbO}(s)+2\\text{SO}_2(g)$ geser?", a: "3 mol gas $\\to$ 2 mol gas $\\Rightarrow$ **ke kanan** (ke mol gas lebih sedikit)." },
+  { id: 30, cpmk: 1, core: false, tag: "Kompresi", q: "Jika $\\Delta n_{\\text{gas}}=0$ (misal $\\text{H}_2+\\text{CO}_2\\rightleftharpoons\\text{H}_2\\text{O}+\\text{CO}$) dikompresi?", a: "**Tidak bergeser** (jumlah mol gas kedua ruas sama)." },
+  { id: 31, cpmk: 1, core: true, tag: "Gas Inert", q: "Tambah gas inert (Ar) pada **volume & $T$ tetap**?", a: "$P_{\\text{tot}}$ naik, $P_{\\text{parsial}}$ gas reaktif tetap $\\Rightarrow Q$ tetap, **tidak bergeser**." },
+  { id: 32, cpmk: 1, core: false, tag: "Gas Inert", q: "Tambah gas inert pada **tekanan total & $T$ tetap**?", a: "$V$ membesar, $P_{\\text{parsial}}$ turun $\\Rightarrow$ **bergeser ke sisi mol gas lebih banyak**." },
+  { id: 33, cpmk: 1, core: false, tag: "Suhu Endo", q: "Reaksi endotermik ($\\Delta H>0$) jika suhu dinaikkan?", a: "Bergeser **ke kanan** dan nilai **$K$ meningkat**." },
+  { id: 34, cpmk: 1, core: true, tag: "Suhu+Kat", q: "$\\text{N}_2+3\\text{H}_2\\rightleftharpoons 2\\text{NH}_3$ ($\\Delta H<0$): suhu naik + katalis Fe?", a: "$\\Delta H<0 \\Rightarrow$ **$K$ menurun** (geser kiri); katalis hanya **mempercepat setimbang**." },
+  { id: 35, cpmk: 1, core: false, tag: "Katalis", q: "Pengaruh katalis terhadap nilai $K$ dan komposisi setimbang?", a: "**$K$ dan komposisi tetap**; katalis hanya menurunkan $E_a$ maju & balik." },
+  { id: 36, cpmk: 1, core: true, tag: "Kapur", q: "Cara maksimalkan $\\text{CaO}$ pada $\\text{CaCO}_3(s)\\rightleftharpoons\\text{CaO}(s)+\\text{CO}_2(g)$ ($\\Delta H>0$)?", a: "**Naikkan suhu** ($K$ naik) dan **keluarkan $\\text{CO}_2$** ($Q_p<K_p$)." },
+  { id: 37, cpmk: 1, core: true, tag: "Karbonasi", q: "Dampak $\\text{Ca(OH)}_2+\\text{CO}_2\\to\\text{CaCO}_3+\\text{H}_2\\text{O}$ pada beton bertulang?", a: "Mengonsumsi alkalinitas $\\Rightarrow$ **pH pori turun**, lapisan pasif baja melemah." },
+  { id: 38, cpmk: 1, core: false, tag: "Pelindian", q: "Mengapa air mengalir mempercepat pelindian $\\text{Ca(OH)}_2(s)\\rightleftharpoons\\text{Ca}^{2+}+2\\text{OH}^-$?", a: "Air membawa ion keluar $\\Rightarrow Q$ turun di bawah $K_{sp}$, pelarutan berlanjut." },
+
+  // ==================== CPMK 2: REDOKS & ELEKTROKIMIA (39–75) ====================
+  { id: 39, cpmk: 2, core: false, tag: "Biloks", q: "Biloks unsur bebas, $\\text{O}$, dan $\\text{H}$?", a: "Unsur bebas $=0$; $\\text{O}=-2$ (peroksida $-1$); $\\text{H}=+1$ (hidrida logam $-1$)." },
+  { id: 40, cpmk: 2, core: true, tag: "Biloks Mn,C", q: "Perubahan biloks $\\text{MnO}_4^-+\\text{C}_2\\text{O}_4^{2-}\\to\\text{Mn}^{2+}+\\text{CO}_2$?", a: "**$\\text{Mn}: +7\\to +2$ (reduksi)**; **$\\text{C}: +3\\to +4$ (oksidasi)**." },
+  { id: 41, cpmk: 2, core: false, tag: "Biloks Cr,S", q: "Biloks $\\text{Cr}$ dalam $\\text{Cr}_2\\text{O}_7^{2-}$ dan $\\text{S}$ dalam $\\text{FeS}_2$?", a: "$2\\text{Cr}+7(-2)=-2 \\Rightarrow \\text{Cr}=+6$; $\\text{Fe}(+2)+2\\text{S}=0 \\Rightarrow \\text{S}=-1$." },
+  { id: 42, cpmk: 2, core: true, tag: "Reduktor", q: "Pada $\\text{Zn}+2\\text{H}^+\\to\\text{Zn}^{2+}+\\text{H}_2$, mana oksidator & reduktor?", a: "**$\\text{Zn}$ teroksidasi = reduktor**; **$\\text{H}^+$ tereduksi = oksidator**." },
+  { id: 43, cpmk: 2, core: true, tag: "Setara Asam", q: "Koefisien $\\text{H}^+,\\text{MnO}_4^-,\\text{C}_2\\text{O}_4^{2-}$ setelah setara di suasana asam?", a: "$16\\text{H}^++2\\text{MnO}_4^-+5\\text{C}_2\\text{O}_4^{2-}\\to 2\\text{Mn}^{2+}+8\\text{H}_2\\text{O}+10\\text{CO}_2$ (**16, 2, 5**)." },
+  { id: 44, cpmk: 2, core: false, tag: "Setengah Rx", q: "Urutan setarakan setengah reaksi di suasana asam?", a: "1) Atom selain O,H; 2) O pakai $\\text{H}_2\\text{O}$; 3) H pakai $\\text{H}^+$; 4) Muatan pakai $e^-$." },
+  { id: 45, cpmk: 2, core: true, tag: "Suasana Basa", q: "Langkah tambahan menyetarakan redoks dalam larutan basa?", a: "**Tambah $\\text{OH}^-$ di kedua ruas** sejumlah $\\text{H}^+$ untuk menetralkan $\\text{H}^+$ jadi $\\text{H}_2\\text{O}$." },
+  { id: 46, cpmk: 2, core: false, tag: "Stoikiometri", q: "Berapa mol $e^-$ ditransfer per mol $\\text{MnO}_4^-$ menjadi $\\text{Mn}^{2+}$?", a: "$5\\text{ mol }e^-$ ($\\text{Mn}: +7\\to +2$)." },
+  { id: 47, cpmk: 2, core: false, tag: "Sel Volta", q: "Di mana oksidasi dan reduksi pada Sel Volta?", a: "**Anode: oksidasi** (kutub $-$); **Katode: reduksi** (kutub $+$); $e^-$ ke katode." },
+  { id: 48, cpmk: 2, core: true, tag: "Jembatan", q: "Fungsi jembatan garam pada Sel Volta?", a: "Menjaga netralitas muatan: **kation $\\to$ katode**, **anion $\\to$ anode**." },
+  { id: 49, cpmk: 2, core: false, tag: "Satuan Volt", q: "Definisi $1\\text{ Volt}$ dan potensial SHE?", a: "$1\\text{ V}=1\\text{ J/C}$; Elektrode Hidrogen Standar (SHE) $= 0{,}00\\text{ V}$." },
+  { id: 50, cpmk: 2, core: true, tag: "Hitung E°sel", q: "$E^\\circ(\\text{Cu}^{2+}/\\text{Cu})=+0{,}34\\text{ V}$, $E^\\circ(\\text{Zn}^{2+}/\\text{Zn})=-0{,}76\\text{ V}$. $E^\\circ_{\\text{sel}}$?", a: "$E^\\circ_{\\text{kat}} - E^\\circ_{\\text{an}} = +0{,}34 - (-0{,}76) =$ **+1,10 V**." },
+  { id: 51, cpmk: 2, core: false, tag: "Sifat Intensif", q: "Apakah $E^\\circ_{\\text{red}}$ dikalikan koefisien saat hitung $E^\\circ_{\\text{sel}}$?", a: "**Tidak!** $E^\\circ$ adalah sifat intensif (energi per satuan muatan)." },
+  { id: 52, cpmk: 2, core: true, tag: "Kekuatan E°", q: "Ciri reduktor terkuat dan oksidator terkuat dari tabel $E^\\circ_{\\text{red}}$?", a: "**Reduktor terkuat: $E^\\circ_{\\text{red}}$ paling negatif**; oksidator terkuat: paling positif." },
+  { id: 53, cpmk: 2, core: false, tag: "Konstanta F", q: "Nilai konstanta Faraday ($F$) dan rumus $\\Delta G^\\circ$?", a: "$F = 96.485\\text{ C/mol}$; $\\Delta G^\\circ = -nFE^\\circ$." },
+  { id: 54, cpmk: 2, core: true, tag: "Spontan ΔG°", q: "Syarat reaksi redoks berlangsung spontan?", a: "**$E^\\circ_{\\text{sel}} > 0$** dan **$\\Delta G^\\circ < 0$**." },
+  { id: 55, cpmk: 2, core: false, tag: "Hitung ΔG°", q: "Hitung $\\Delta G^\\circ$ untuk sel $\\text{Zn}/\\text{Cu}$ ($n=2, E^\\circ=+1{,}10\\text{ V}$)?", a: "$\\Delta G^\\circ = -2(96.485)(1{,}10) = -212.267\\text{ J} \\approx$ **-212,3 kJ**." },
+  { id: 56, cpmk: 2, core: false, tag: "Nernst 298K", q: "Persamaan Nernst pada suhu kamar ($298\\text{ K}$)?", a: "$E = E^\\circ - \\frac{0{,}0592}{n}\\log Q$." },
+  { id: 57, cpmk: 2, core: true, tag: "Hitung Nernst", q: "Sel $\\text{Zn}|\\text{Zn}^{2+}(0{,}01\\text{ M})||\\text{Cu}^{2+}(1{,}0\\text{ M})|\\text{Cu}$ ($E^\\circ=1{,}10\\text{ V}, n=2$). $E$?", a: "$Q=0{,}01/1=10^{-2} \\Rightarrow E = 1{,}10 - \\frac{0{,}0592}{2}(-2) =$ **+1,16 V**." },
+  { id: 58, cpmk: 2, core: true, tag: "Konsentrasi", q: "Nilai $E^\\circ_{\\text{sel}}$ dan $E_{\\text{sel}}$ pada sel konsentrasi?", a: "**$E^\\circ_{\\text{sel}} = 0$**, tetapi **$E_{\\text{sel}} \\neq 0$** selama konsentrasi berbeda ($Q\\neq 1$)." },
+  { id: 59, cpmk: 2, core: false, tag: "Baterai", q: "Perbedaan baterai alkalin vs sel bahan bakar $\\text{H}_2$?", a: "Alkalin: reaktan tertutup; Fuel cell: $\\text{H}_2$ & $\\text{O}_2$ dipasok kontinu." },
+  { id: 60, cpmk: 2, core: false, tag: "4 Syarat", q: "4 syarat terjadinya sel korosi baja?", a: "**Anode + Katode + Elektrolit + Jalur elektron**." },
+  { id: 61, cpmk: 2, core: true, tag: "Korosi Baja", q: "Reaksi anodik dan katodik pada korosi baja?", a: "**Anode:** $\\text{Fe}\\to\\text{Fe}^{2+}+2e^-$; **Katode:** $\\text{O}_2+2\\text{H}_2\\text{O}+4e^-\\to 4\\text{OH}^-$." },
+  { id: 62, cpmk: 2, core: false, tag: "Pasif Beton", q: "Bagaimana beton menjaga baja tidak berkarat?", a: "Air pori sangat basa ($\\text{pH} > 12{,}5$) membentuk **lapisan pasif** tipis pada baja." },
+  { id: 63, cpmk: 2, core: false, tag: "Pemicu", q: "Dua pemicu utama rusaknya lapisan pasif baja beton?", a: "**Karbonasi** (menurunkan pH pori) & **ion $\\text{Cl}^-$** (merusak pasif secara lokal)." },
+  { id: 64, cpmk: 2, core: true, tag: "Spalling", q: "Kenapa karat bikin selimut beton retak & terkelupas?", a: "**Volume produk karat mengembang** jauh lebih besar, menekan selimut beton." },
+  { id: 65, cpmk: 2, core: true, tag: "Anoda Korban", q: "Mengapa $\\text{Zn}, \\text{Mg}, \\text{Al}$ dipakai sebagai anoda korban baja?", a: "$E^\\circ_{\\text{red}}$ **lebih negatif dari $\\text{Fe}$**, sehingga teroksidasi duluan & baja jadi katode." },
+  { id: 66, cpmk: 2, core: false, tag: "Bahaya Cu", q: "Apa akibat menempelkan Tembaga ($\\text{Cu}, +0{,}34\\text{ V}$) ke baja?", a: "$E^\\circ\\text{ Cu} > \\text{Fe}$ $\\Rightarrow$ **baja dipaksa jadi anode dan hancur lebih cepat**!" },
+  { id: 67, cpmk: 2, core: false, tag: "ICCP", q: "Kapan proteksi katodik arus paksa (ICCP) digunakan?", a: "Pada **struktur besar** yang butuh kontrol arus proteksi secara presisi." },
+  { id: 68, cpmk: 2, core: true, tag: "Monitoring", q: "Uji lapangan pemetaan peluang korosi aktif jembatan?", a: "**Potensial setengah sel** (peta korosi) & **resistivitas beton** (aliran ionik)." },
+  { id: 69, cpmk: 2, core: false, tag: "Laju Korosi", q: "Metode elektrokimia pengukur laju korosi sesaat?", a: "**Polarisasi linear** (dikombinasi uji klorida/karbonasi untuk keputusan perbaikan)." },
+  { id: 70, cpmk: 2, core: true, tag: "Elektrokoag", q: "Peran anoda $\\text{Fe}$ atau $\\text{Al}$ pada elektrokoagulasi air?", a: "**Melarut jadi ion $\\text{Fe}^{2+}/\\text{Al}^{3+}$** membentuk koagulan hidroksida dalam air." },
+  { id: 71, cpmk: 2, core: false, tag: "Katoda Air", q: "Reaksi di katode saat elektrokoagulasi air limbah?", a: "Menghasilkan gas **$\\text{H}_2$** dan **menaikkan pH lokal**." },
+  { id: 72, cpmk: 2, core: false, tag: "Elektro-Oks", q: "Fungsi elektrooksidasi vs elektrodeposisi limbah?", a: "Elektrooksidasi: urai **organik**; Elektrodeposisi: pulihkan **ion logam**." },
+  { id: 73, cpmk: 2, core: false, tag: "Jembatan Laut", q: "Urutan diagnosis jembatan beton di lingkungan laut?", a: "Inspeksi visual $\\to$ peta potensial & resistivitas $\\to$ uji $\\text{Cl}^-$/karbonasi $\\to$ proteksi." },
+  { id: 74, cpmk: 2, core: false, tag: "Oksidasi Mn", q: "Pada $2\\text{MnO}_4^-+5\\text{C}_2\\text{O}_4^{2-}+16\\text{H}^+$, berapa mol $\\text{CO}_2$ terbentuk?", a: "5 mol $\\text{C}_2\\text{O}_4^{2-}$ menghasilkan **10 mol $\\text{CO}_2$**." },
+  { id: 75, cpmk: 2, core: false, tag: "Beda E°", q: "Bagaimana cara memperbesar tegangan $E^\\circ_{\\text{sel}}$?", a: "Perbesar selisih $E^\\circ_{\\text{red}}$ antara katode (paling $+$) dan anode (paling $-$)." },
+
+  // ==================== CPMK 3: KIMIA LINGKUNGAN (76–100) ====================
+  { id: 76, cpmk: 3, core: false, tag: "Jalur", q: "3 komponen pelacakan pencemar di proyek?", a: "**Sumber** (cuci beton) $\\to$ **Jalur** (drainase/tanah) $\\to$ **Penerima** (sungai/sumur)." },
+  { id: 77, cpmk: 3, core: true, tag: "Adveksi", q: "Beda adveksi, dispersi, dan resuspensi di sungai?", a: "**Adveksi:** ikut arus; **Dispersi:** menyebar; **Resuspensi:** sedimen terangkat debit tinggi." },
+  { id: 78, cpmk: 3, core: false, tag: "Mobilitas", q: "4 reaksi kimia pengubah mobilitas pencemar?", a: "Asam-basa (kelarutan), Redoks (biloks Fe), Adsorpsi (ikat permukaan), Presipitasi (endap)." },
+  { id: 79, cpmk: 3, core: true, tag: "Neraca Massa", q: "Hulu $8\\text{ L/s}$ ($\\text{Cl}^-=20\\text{ mg/L}$) + masukan $2\\text{ L/s}$ ($100\\text{ mg/L}$). $C_{\\text{camp}}$?", a: "$C = \\frac{8(20)+2(100)}{8+2} = \\frac{360}{10} =$ **36 mg/L**." },
+  { id: 80, cpmk: 3, core: true, tag: "Skala pH", q: "Berapa kali aktivitas $\\text{H}^+$ pada $\\text{pH }5$ dibanding $\\text{pH }7$?", a: "$10^{-5}/10^{-7} = 10^2 =$ **100 kali** lebih besar." },
+  { id: 81, cpmk: 3, core: false, tag: "Alkalinitas", q: "Apa fungsi alkalinitas ($\text{HCO}_3^-$) di air?", a: "Kapasitas air menetralkan asam ($\text{HCO}_3^-+\\text{H}^+\\rightleftharpoons\\text{CO}_2+\\text{H}_2\\text{O}$)." },
+  { id: 82, cpmk: 3, core: false, tag: "Kesadahan", q: "Penyebab kesadahan & syarat terbentuk kerak pipa?", a: "$\\text{Ca}^{2+}$ & $\\text{Mg}^{2+}$; kerak $\\text{CaCO}_3(s)$ terbentuk bila **$Q > K_{sp}$**." },
+  { id: 83, cpmk: 3, core: false, tag: "DO vs Suhu", q: "Pengaruh kenaikan suhu air terhadap DO jenuh?", a: "Suhu naik $\\Rightarrow$ **kelarutan $\\text{O}_2$ turun** (pada $30^\\circ\\text{C}, \\text{DO}\\approx 7{,}6\\text{ mg/L}$)." },
+  { id: 84, cpmk: 3, core: true, tag: "BOD5", q: "$\\text{DO}_0=8{,}2$, $\\text{DO}_5=3{,}4\\text{ mg/L}$, sampel $10\\text{ mL}$ di botol $300\\text{ mL}$. $\\text{BOD}_5$?", a: "$P=10/300=1/30 \\Rightarrow \\text{BOD}_5 = (8{,}2-3{,}4)/(1/30) =$ **144 mg O₂/L**." },
+  { id: 85, cpmk: 3, core: false, tag: "BOD(t)", q: "Rumus kinetika orde-1 $\\text{BOD}(t)$ & arti $L_0$?", a: "$\\text{BOD}(t)=L_0(1-e^{-kt})$; $L_0=$ BOD ultimat (hari ke-5 $\\approx 68\\% L_0$)." },
+  { id: 86, cpmk: 3, core: false, tag: "Eutrofikasi", q: "Dampak masukan N & P berlebih pada waduk?", a: "Ledakan alga $\\to$ penguraian biomassa **menguras $\\text{O}_2$ (DO anjlok)**." },
+  { id: 87, cpmk: 3, core: true, tag: "Laju Beban", q: "$\\text{TSS}=120\\text{ mg/L}$, $Q=2{,}0\\text{ L/s}$. Massa TSS selama $20\\text{ menit}$?", a: "$120\\times 2{,}0=240\\text{ mg/s}=0{,}24\\text{ g/s} \\Rightarrow 0{,}24\\times 1200\\text{ s} =$ **288 g**." },
+  { id: 88, cpmk: 3, core: false, tag: "Hujan TSS", q: "Mengapa saat hujan debit naik, laju beban TSS bisa lebih besar?", a: "Meski konsentrasi TSS per liter turun, hasil kali **$C \\times Q$ meningkat** ($1{,}14\\to 1{,}44\\text{ g/s}$)." },
+  { id: 89, cpmk: 3, core: false, tag: "Air Minum", q: "Urutan 5 tahap pengolahan air minum?", a: "**Koagulasi $\\to$ Flokulasi $\\to$ Sedimentasi $\\to$ Filtrasi $\\to$ Disinfeksi**." },
+  { id: 90, cpmk: 3, core: true, tag: "Koagulasi", q: "Tawas $40\\text{ mg/L}$ ($0{,}5\\text{ mg CaCO}_3/\\text{mg}$), alk. awal $35\\text{ mg/L}$. Sisa?", a: "Terpakai $=40\\times 0{,}5=20\\text{ mg/L} \\Rightarrow$ Sisa $=35-20 =$ **15 mg/L CaCO₃**." },
+  { id: 91, cpmk: 3, core: false, tag: "Uji Jar", q: "Cara memilih dosis tawas terbaik pada Uji Jar?", a: "Pilih **dosis terendah** yang penuhi target (misal $\\le 3\\text{ NTU}$ & $\\text{pH}\\ge 6{,}5$)." },
+  { id: 92, cpmk: 3, core: false, tag: "Sedimentasi", q: "Rumus kecepatan luapan permukaan bak sedimentasi?", a: "$v_0 = Q / A$ (contoh: $48\\text{ m}^3/\\text{jam} \\div 24\\text{ m}^2 = 2{,}0\\text{ m/jam}$)." },
+  { id: 93, cpmk: 3, core: true, tag: "Disinfeksi", q: "Kenapa klorinasi $\\text{HOCl}\\rightleftharpoons\\text{H}^++\\text{OCl}^-$ lebih efektif di pH rendah?", a: "pH rendah geser ke kiri $\\Rightarrow$ **fraksi $\\text{HOCl}$ meningkat** ($CT = C_{\\text{res}}\\times t$)." },
+  { id: 94, cpmk: 3, core: false, tag: "Lumpur Aktif", q: "Beda nitrifikasi aerob vs denitrifikasi anoksik?", a: "**Nitrifikasi:** $\\text{NH}_4^+\\to\\text{NO}_3^-$ (butuh $\\text{O}_2$ & alk.); **Denitrifikasi:** $\\text{NO}_3^-\\to\\text{N}_2(g)$." },
+  { id: 95, cpmk: 3, core: false, tag: "Stabil Kapur", q: "Mekanisme stabilisasi tanah lempung dengan kapur?", a: "$\\text{Ca}^{2+}$ tukar kation & flokulasi; pH tinggi picu **reaksi pozolanik** pengikat." },
+  { id: 96, cpmk: 3, core: true, tag: "Tanah Pirit", q: "Akibat galian mengekspos pirit ($4\\text{FeS}_2+15\\text{O}_2+14\\text{H}_2\\text{O}$)?", a: "Menghasilkan **keasaman tinggi ($16\\text{ H}^+$) & sulfat** yang melarutkan logam." },
+  { id: 97, cpmk: 3, core: true, tag: "Hukum Darcy", q: "Rumus debit Darcy $q$ dan kecepatan rata-rata air pori $v$?", a: "$q = K \\cdot i$, sehingga **$v = \\frac{K \\cdot i}{n_e}$** ($n_e=$ porositas efektif)." },
+  { id: 98, cpmk: 3, core: true, tag: "Karbonasi x", q: "$x=k\\sqrt{t}$ dengan $k=4\\text{ mm}/\\sqrt{\\text{th}}$, $t=25\\text{ th}$, selimut $30\\text{ mm}$. Sisa?", a: "$x=4\\times\\sqrt{25}=20\\text{ mm} \\Rightarrow$ Sisa ke tulangan $=30-20 =$ **10 mm**." },
+  { id: 99, cpmk: 3, core: false, tag: "Sulfat & ASR", q: "Beda serangan sulfat eksternal vs ASR pada beton?", a: "**Sulfat:** bentuk etringit/gipsum; **ASR:** alkali + silika agregat bentuk gel mengembang." },
+  { id: 100, cpmk: 3, core: false, tag: "Biogenik", q: "Penyebab korosi biogenik mahkota pipa limbah?", a: "Zona anaerob bentuk $\\text{H}_2\\text{S}\\uparrow$; di mahkota lembap $\\text{H}_2\\text{S}+2\\text{O}_2\\to\\text{H}_2\\text{SO}_4$." }
+];
+
+</script>
+  <script>
+// 2-Page A4 Bolak-Balik Auto-Fit Cheat Sheet + Mobile Reader
+(function () {
+  let filterMode = 'all'; // 'all' | 'core' | '1' | '2' | '3'
+  let viewMode = window.innerWidth <= 640 ? 'cards' : 'a4'; // 'a4' | 'cards'
+  let searchQuery = '';
+
+  function getFiltered() {
+    const items = window.CHEATSHEET_ITEMS || [];
+    const q = searchQuery.trim().toLowerCase();
+    return items.filter(it => {
+      if (filterMode === 'core' && !it.core) return false;
+      if ((filterMode === '1' || filterMode === '2' || filterMode === '3') && String(it.cpmk) !== filterMode) return false;
+      if (q) {
+        const hay = `${it.id} ${it.tag} ${it.q} ${it.a}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderItemHTML(it, isHit, isMobile) {
+    const num = String(it.id).padStart(2, '0');
+    if (isMobile) {
+      return `
+        <div class="cs-mcard${isHit ? ' cs-hit' : ''}" data-cpmk="${it.cpmk}">
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px">
+            <span class="tag tag-accent">#${num} · CPMK ${it.cpmk}</span>
+            <span class="tag">${it.tag}</span>
+          </div>
+          <div style="margin-bottom:4px">${it.q}</div>
+          <div style="color:#3DDC97"><strong>Jawab:</strong> ${it.a}</div>
+        </div>`;
+    }
+    return `<div class="cs-item${isHit ? ' cs-hit' : ''}" data-cpmk="${it.cpmk}"><span class="cs-no">${num}.</span><span class="cs-tag">[${it.tag}]</span> ${it.q} <span class="cs-ans">→ ${it.a}</span></div>`;
+  }
+
+  function fitSheet(sheet) {
+    if (!sheet || sheet.classList.contains('hidden')) return;
+    const cols = sheet.querySelector('.a4-cols');
+    if (!cols) return;
+    let pt = 6.5;
+    while (pt >= 5.3) {
+      sheet.style.setProperty('--cs-font-pt', `${pt.toFixed(1)}pt`);
+      sheet.style.setProperty('--cs-lh', pt >= 6.0 ? '1.16' : '1.12');
+      if (cols.scrollWidth <= cols.clientWidth + 3 && sheet.scrollHeight <= sheet.clientHeight + 2) {
+        break;
+      }
+      pt -= 0.1;
+    }
+  }
+
+  function fitA4Pages() {
+    if (viewMode !== 'a4') return;
+    requestAnimationFrame(() => {
+      fitSheet(document.getElementById('cs-page-1'));
+      fitSheet(document.getElementById('cs-page-2'));
+    });
+  }
+
+  function render() {
+    const items = getFiltered();
+    const isHit = searchQuery.trim().length > 0;
+    const a4Wrap = document.getElementById('cs-a4-wrap');
+    const mobWrap = document.getElementById('cs-mobile-list');
+    const countEl = document.getElementById('cs-count');
+    if (countEl) countEl.textContent = `${items.length} soal ditampilkan`;
+
+    if (a4Wrap) a4Wrap.classList.toggle('hidden', viewMode !== 'a4');
+    if (mobWrap) mobWrap.classList.toggle('hidden', viewMode !== 'cards');
+
+    // A4 2-page split
+    const p1 = document.getElementById('cs-page-1');
+    const p2 = document.getElementById('cs-page-2');
+    if (p1 && p2) {
+      const splitAt = items.length <= 45 ? items.length : Math.ceil(items.length / 2);
+      const list1 = items.slice(0, splitAt);
+      const list2 = items.slice(splitAt);
+      document.getElementById('cs-cols-1').innerHTML = list1.map(it => renderItemHTML(it, isHit, false)).join('');
+      if (list2.length > 0) {
+        p2.classList.remove('hidden');
+        document.getElementById('cs-cols-2').innerHTML = list2.map(it => renderItemHTML(it, isHit, false)).join('');
+      } else {
+        p2.classList.add('hidden');
+      }
+    }
+
+    // Mobile cards
+    if (mobWrap) {
+      mobWrap.innerHTML = items.map(it => renderItemHTML(it, isHit, true)).join('');
+    }
+
+    if (window.renderMathInElement) {
+      const view = document.getElementById('view-cheatsheet');
+      if (view) {
+        window.renderMathInElement(view, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    fitA4Pages();
+  }
+
+  window.CheatSheet = {
+    onShow() {
+      render();
+    },
+    init() {
+      if (!window.CHEATSHEET_ITEMS) return;
+      document.querySelectorAll('#cs-filters .seg-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('#cs-filters .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          filterMode = btn.dataset.csf;
+          render();
+        };
+      });
+      document.querySelectorAll('#cs-view-mode .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.csv === viewMode);
+        btn.onclick = () => {
+          document.querySelectorAll('#cs-view-mode .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          viewMode = btn.dataset.csv;
+          render();
+        };
+      });
+      const searchEl = document.getElementById('cs-search');
+      if (searchEl) {
+        searchEl.oninput = () => { searchQuery = searchEl.value; render(); };
+      }
+      const printBtn = document.getElementById('cs-print-btn');
+      if (printBtn) {
+        printBtn.onclick = () => {
+          viewMode = 'a4';
+          document.querySelectorAll('#cs-view-mode .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.csv === 'a4'));
+          render();
+          setTimeout(() => window.print(), 250);
+        };
+      }
+      render();
+    }
+  };
+})();
+
+</script>
+  <script>
 // App Router + CBT / Practice Simulation Engine
 (function () {
   const PACKS = {
@@ -8595,6 +9023,9 @@ window.EPISODES_DATA = [
     if (target) {
       target.classList.add('active');
       renderMath(target);
+    }
+    if (route === 'cheatsheet' && window.CheatSheet && window.CheatSheet.onShow) {
+      window.CheatSheet.onShow();
     }
     window.location.hash = route;
   }
@@ -8829,6 +9260,7 @@ window.EPISODES_DATA = [
     navigate(initialHash);
     if (window.initLabs) window.initLabs();
     if (window.VideoStudio && window.VideoStudio.init) window.VideoStudio.init();
+    if (window.CheatSheet && window.CheatSheet.init) window.CheatSheet.init();
     const scheduleMathRender = () => {
       let tries = 0;
       const attempt = () => {
