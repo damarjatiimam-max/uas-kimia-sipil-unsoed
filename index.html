@@ -996,6 +996,52 @@ html, body {
   .mat-calc-inputs { grid-template-columns: 1fr; }
 }
 
+/* 12 Patokan Emas & Konversi Anti-Lupa */
+.mat-patokan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.mat-pat-item {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.mat-pat-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.mat-pat-wrong {
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 6px 9px;
+  border-left: 3px solid var(--load);
+  background: rgba(255, 90, 78, 0.08);
+  border-radius: 4px;
+  color: var(--ink);
+}
+.mat-pat-right {
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 6px 9px;
+  border-left: 3px solid var(--reaction);
+  background: rgba(61, 220, 151, 0.08);
+  border-radius: 4px;
+  color: var(--ink);
+}
+@media (max-width: 1023px) {
+  .mat-patokan-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -1147,6 +1193,12 @@ html, body {
         <div class="card" style="margin-bottom:16px">
           <div class="card-kicker">KONSTANTA, DERET POTENSIAL &amp; KONVERSI WAJIB</div>
           <div class="mat-const-grid" id="mat-constants-grid"></div>
+        </div>
+
+        <div class="card accent-top-orange" style="margin-bottom:16px">
+          <div class="card-kicker">🚨 12 PATOKAN EMAS &amp; KONVERSI ANTI-LUPA SAAT UAS (CEK SEBELUM KLIK JAWABAN!)</div>
+          <p class="muted" style="margin:4px 0 10px;font-size:13px">Hampir semua kesalahan hitung di UAS Kimia berasal dari 12 jebakan satuan, tanda, dan aturan fase di bawah ini.</p>
+          <div class="mat-patokan-grid" id="mat-patokan-grid"></div>
         </div>
 
         <div class="card" style="margin-bottom:16px">
@@ -9820,6 +9872,93 @@ window.MATERI_MODULES = [
   }
 ];
 
+window.MATERI_PATOKAN = [
+  {
+    no: 1,
+    badge: 'CPMK 1 & 2',
+    title: 'Suhu Wajib Kelvin (T), Bukan Celcius!',
+    wrong: 'Memasukkan angka $^\\circ\\text{C}$ (misal $74^\\circ\\text{C}$ atau $25^\\circ\\text{C}$) langsung ke rumus $K_p = K_c(RT)^{\\Delta n}$ atau Nernst.',
+    right: 'Wajib ubah dulu: $T(\\text{K}) = T(^\\circ\\text{C}) + 273{,}15$ (contoh: $25^\\circ\\text{C} = 298{,}15\\text{ K}$; $74^\\circ\\text{C} = 347{,}15\\text{ K}$).'
+  },
+  {
+    no: 2,
+    badge: 'CPMK 1 & 2',
+    title: 'Jangan Tertukar Dua Nilai Tetapan Gas R!',
+    wrong: 'Memakai $R = 8{,}314$ saat menghitung $K_p = K_c(RT)^{\\Delta n}$.',
+    right: 'Pakai $R = 0{,}08206\\text{ L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K})$ untuk tekanan gas & $K_p$; pakai $R = 8{,}314\\text{ J}/(\\text{mol}\\cdot\\text{K})$ hanya untuk rumus energi ($\\Delta G^\\circ = -RT\\ln K$).'
+  },
+  {
+    no: 3,
+    badge: 'CPMK 1',
+    title: 'Ubah Mol ke Molaritas (M = n / V) Sebelum Masuk Kc, Qc, atau MRS!',
+    wrong: 'Langsung memasukkan jumlah $\\text{mol}$ ke rumus $K_c$ atau tabel MRS padahal volume wadah $V \\neq 1\\text{ L}$.',
+    right: 'Langkah pertama: bagi semua mol dengan volume liter ($[\\text{X}] = \\text{mol} / V_{\\text{liter}}$). Contoh: $4\\text{ mol}$ di wadah $5\\text{ L} = 0{,}80\\text{ M}$.'
+  },
+  {
+    no: 4,
+    badge: 'CPMK 1',
+    title: 'Coret Padatan Murni (s) & Cairan Murni (l) dari K, Q, dan Δn gas!',
+    wrong: 'Memasukkan $\\text{CaCO}_3(s)$, $\\text{CaO}(s)$, $\\text{C}(s)$, atau $\\text{H}_2\\text{O}(l)$ ke pecahan $K$ atau menghitung koefisiennya dalam $\\Delta n_{\\text{gas}}$.',
+    right: 'Aktivitas $(s)$ dan $(l)$ bernilai $1$ (diabaikan). Hanya $(g)$ & $(aq)$ masuk $K_c$; hanya $(g)$ masuk $K_p$ dan $\\Delta n_{\\text{gas}} = \\Sigma n_{\\text{produk(g)}} - \\Sigma n_{\\text{reaktan(g)}}$.'
+  },
+  {
+    no: 5,
+    badge: 'CPMK 1',
+    title: 'Gas Inert (V Tetap vs P Tetap), Katalis & Satu-Satunya Pengubah Nilai K!',
+    wrong: 'Mengira penambahan gas inert ($\\text{Ar}$), padatan $(s)$, atau katalis menggeser nilai $K$.',
+    right: 'Gas inert pada $V,T$ tetap $\\to$ <b>tidak bergeser</b>; pada $P,T$ tetap $\\to$ geser ke mol gas lebih banyak. Katalis hanya mempercepat setimbang ($K$ tetap). <b>Hanya SUHU ($T$)</b> yang mengubah nilai $K$!'
+  },
+  {
+    no: 6,
+    badge: 'CPMK 2',
+    title: 'E°red Sifat Intensif: DILARANG Mengalikan E° dengan Koefisien!',
+    wrong: 'Mengalikan nilai Volt $E^\\circ$ dengan $2$ atau $3$ saat menyamakan jumlah elektron setengah reaksi, atau terbalik antara reduktor dan oksidator.',
+    right: 'Gunakan angka $E^\\circ$ asli: $E^\\circ_{\\text{sel}} = E^\\circ_{\\text{kat}} - E^\\circ_{\\text{an}}$. Ingat <b>KRAO</b> (Katode = Reduksi, Anode = Oksidasi) dan zat yang teroksidasi disebut <b>Reduktor</b>.'
+  },
+  {
+    no: 7,
+    badge: 'CPMK 2',
+    title: 'Bagi 1.000 untuk ΔG° (J → kJ) & Gunakan log₁₀ (Bukan ln) pada 0,0592/n!',
+    wrong: 'Menjawab hasil $-n(96.485)E^\\circ$ langsung sebagai $\\text{kJ}$, atau menekan tombol $\\ln$ saat memakai faktor $0{,}0592/n$.',
+    right: 'Hasil $-nFE^\\circ$ bersatuan <b>Joule (J)</b> $\\to$ wajib dibagi $1.000$ agar jadi $\\text{kJ}$. Faktor $0{,}0592/n$ pada $298\\text{ K}$ wajib memakai $\\log_{10} Q$.'
+  },
+  {
+    no: 8,
+    badge: 'CPMK 2',
+    title: 'Anoda Korban Baja (Fe = -0,44 V): Wajib Pilih E° Lebih Negatif!',
+    wrong: 'Menempelkan logam ber-$E^\\circ$ lebih positif seperti $\\text{Cu}$ ($+0{,}34\\text{ V}$) pada baja (memicu korosi galvanik yang menghancurkan baja).',
+    right: 'Pilih logam dengan $E^\\circ$ lebih negatif dari $\\text{Fe}$, yaitu $\\text{Mg}$ ($-2{,}37\\text{ V}$), $\\text{Al}$ ($-1{,}66\\text{ V}$), atau $\\text{Zn}$ ($-0{,}76\\text{ V}$) agar baja menjadi katode.'
+  },
+  {
+    no: 9,
+    badge: 'CPMK 3',
+    title: 'Skala pH Itu Pangkat 10 (Logaritmik) & Klorinasi Efektif di pH Rendah!',
+    wrong: 'Mengira $\\text{pH } 5$ hanya $2\\times$ lebih asam dari $\\text{pH } 7$, atau mengira klorinasi lebih ampuh di pH basa.',
+    right: 'Rasio $[\\text{H}^+]_1 / [\\text{H}^+]_2 = 10^{\\text{pH}_2 - \\text{pH}_1}$ ($\\text{pH } 5$ vs $7 = 10^2 = 100\\times$!). Di pH rendah, kesetimbangan $\\text{HOCl} \\rightleftharpoons \\text{H}^+ + \\text{OCl}^-$ geser ke kiri ($\\text{HOCl}$ dominan & ampuh).'
+  },
+  {
+    no: 10,
+    badge: 'CPMK 3',
+    title: 'Uji BOD₅: Jangan Lupa Faktor Pengenceran Botol P = V_sampel / V_botol!',
+    wrong: 'Hanya mengurangi $\\text{DO}_0 - \\text{DO}_5$ tanpa membagi dengan fraksi pengenceran $P$.',
+    right: '$\\text{BOD}_5 = (\\text{DO}_0 - \\text{DO}_5) / P$. Jika $10\\text{ mL}$ sampel di botol $300\\text{ mL}$, maka $P = 1/30$ sehingga selisih DO dikali $30$. Selalu berlaku $\\text{COD} \\ge \\text{BOD}$.'
+  },
+  {
+    no: 11,
+    badge: 'CPMK 3',
+    title: 'Beban Massa TSS: Samakan Waktu ke Detik & Bagi 1.000 (mg → g)!',
+    wrong: 'Mengalikan debit $Q$ ($\\text{L/s}$) langsung dengan waktu dalam menit tanpa dikali $60$, atau lupa mengubah $\\text{mg}$ ke gram.',
+    right: 'Ubah menit ke detik ($\\times 60$), hitung $m(\\text{mg}) = C(\\text{mg/L}) \\times Q(\\text{L/s}) \\times t(\\text{s})$, lalu bagi $1.000$ untuk satuan gram ($\\text{g}$).'
+  },
+  {
+    no: 12,
+    badge: 'CPMK 3',
+    title: 'Kecepatan Air Pori Darcy DIBAGI nₑ, & Cek Ditanya x atau Sisa Selimut!',
+    wrong: 'Mengalikan $K \\cdot i \\cdot n_e$, atau menjawab $x = k\\sqrt{t}$ padahal soal menanyakan sisa jarak aman ke tulangan.',
+    right: 'Kecepatan pori rata-rata $v = \\frac{K \\cdot i}{n_e}$ (dibagi porositas efektif desimal, sehingga $v \\gt q$). Untuk karbonasi, cek apakah ditanya $x = k\\sqrt{t}$ atau $\\text{sisa} = d_{\\text{selimut}} - x$!'
+  }
+];
+
 </script>
   <script>
 // Interactive Materi & Persamaan Fundamental Study Module + 4-Tab Live Calculator
@@ -9838,6 +9977,23 @@ window.MATERI_MODULES = [
         throwOnError: false
       });
     }
+  }
+
+  function renderPatokan() {
+    const grid = document.getElementById('mat-patokan-grid');
+    if (!grid) return;
+    const list = window.MATERI_PATOKAN || [];
+    grid.innerHTML = list.map(p => `
+      <div class="mat-pat-item">
+        <div class="mat-pat-head">
+          <span class="q-num">${String(p.no).padStart(2, '0')}</span>
+          <strong>${p.title}</strong>
+          <span class="tag" style="margin-left:auto">${p.badge}</span>
+        </div>
+        <div class="mat-pat-wrong">❌ <strong>Jangan:</strong> ${p.wrong}</div>
+        <div class="mat-pat-right">✅ <strong>Patokan:</strong> ${p.right}</div>
+      </div>
+    `).join('');
   }
 
   function renderConstants() {
@@ -10055,6 +10211,7 @@ window.MATERI_MODULES = [
 
   function init() {
     renderConstants();
+    renderPatokan();
     renderCalculator();
     renderModules();
 
