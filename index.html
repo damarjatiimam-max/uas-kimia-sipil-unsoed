@@ -31,6 +31,9 @@
 html, body {
   margin: 0;
   padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
   background: var(--bg);
   color: var(--ink);
   font-family: 'IBM Plex Sans', system-ui, sans-serif;
@@ -117,6 +120,8 @@ html, body {
 
 .main-content {
   flex: 1;
+  width: 100%;
+  min-width: 0;
   padding: 28px 32px;
   max-width: 1160px;
 }
@@ -151,6 +156,25 @@ html, body {
 
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+.card, .quick-card, .cbt-question-pane, .cbt-grid-pane, .lab-canvas-wrap, .lab-controls, .video-stage-card {
+  min-width: 0;
+  max-width: 100%;
+}
+.q-stem, .opt-btn span:last-child, .review-item, .q-feedback, .card p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+.katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.q-stem .katex, .opt-btn .katex, .review-item .katex, .card p .katex, .ctrl-check .katex {
+  max-width: 100%;
+  display: inline-block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}
+.katex .katex { overflow: visible; }
 
 .card {
   background: var(--surface);
@@ -410,35 +434,6 @@ html, body {
 }
 .cmp-table th { color: var(--muted); font-weight: 500; }
 
-@media (max-width: 1023px) {
-  .app-shell { flex-direction: column; }
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    padding: 8px 10px;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-  }
-  .brand, .sidebar-foot { display: none; }
-  .nav-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-  }
-  .nav-btn {
-    flex-direction: column;
-    gap: 4px;
-    padding: 8px 4px;
-    font-size: 11px;
-    text-align: center;
-  }
-  .main-content { padding: 18px 14px; }
-  .grid-3, .grid-2, .cbt-layout, .lab-grid, .video-studio-layout { grid-template-columns: 1fr; }
-}
-
 /* Video Interaktif Studio */
 .video-studio-layout {
   display: grid;
@@ -573,6 +568,94 @@ html, body {
   background: rgba(255,122,26,0.1);
 }
 
+@media (max-width: 1023px) {
+  .app-shell { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding: 6px 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    background: rgba(26, 29, 35, 0.96);
+    backdrop-filter: blur(8px);
+  }
+  .brand, .sidebar-foot { display: none; }
+  .nav-list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+  .nav-btn {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 3px;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav-btn svg { width: 15px; height: 15px; }
+  .main-content { padding: 18px 14px 28px; }
+  .grid-3, .grid-2, .cbt-layout, .lab-grid, .video-studio-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .nav-list { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .nav-btn { font-size: 10.5px; padding: 6px 4px; }
+  .main-content { padding: 14px 12px 28px; }
+  .card { padding: 13px 14px; }
+  .hero { margin-bottom: 16px; }
+  .hero-title { font-size: clamp(23px, 6.6vw, 30px); line-height: 1.2; }
+  .hero-sub { font-size: 13.5px; }
+  .view-header { margin-bottom: 14px; }
+  .view-header h2 { font-size: clamp(20px, 5.8vw, 26px); line-height: 1.22; }
+  .katex { font-size: 0.95em; }
+
+  .seg-group { display: flex; width: 100%; gap: 6px; }
+  .seg-btn { flex: 1 1 calc(50% - 6px); font-size: 12px; padding: 8px 8px; text-align: center; }
+  #mode-selector .seg-btn, #v-ep-tabs .seg-btn, #v-sandbox-opts .seg-btn { flex: 1 1 100%; }
+  #v-stage-pills .seg-btn { flex: 1 1 100%; text-align: left; }
+
+  .video-stage-wrap { max-width: 300px; margin: 0 auto; }
+  .quiz-overlay { padding: 12px; gap: 7px; overflow-y: auto; justify-content: flex-start; }
+  .quiz-overlay p { font-size: 13px; }
+  .quiz-overlay .opt-btn { padding: 8px 10px; font-size: 12.5px; }
+  .quiz-overlay .q-feedback { font-size: 12px; padding: 8px 10px; }
+  .scrub-bar { height: 14px; margin: 14px 0 10px; }
+  .video-transport { gap: 6px; }
+  .video-transport button { padding: 8px 10px; font-size: 12.5px; }
+  .video-transport .muted { width: 100%; text-align: right; margin-top: 2px; }
+  .chapter-item { gap: 8px; padding: 8px; font-size: 12.5px; }
+  .chapter-item span:nth-child(2) { flex: 1; min-width: 0; }
+  .chapter-item span:last-child { flex-shrink: 0; }
+  .btn-row button { flex: 1 1 100%; text-align: center; }
+
+  .cbt-topbar { gap: 8px; }
+  .cbt-actions { width: 100%; display: flex; gap: 8px; }
+  .cbt-actions button { flex: 1; text-align: center; font-size: 12.5px; padding: 9px 8px; }
+  .q-header { gap: 6px; }
+  .q-header .btn-flag { width: 100%; margin-left: 0; text-align: center; padding: 6px 10px; font-size: 12.5px; }
+  .q-stem { font-size: 14.5px; }
+  .opt-btn { padding: 10px 12px; font-size: 13.5px; }
+  .q-nav-footer { gap: 8px; }
+  .q-nav-footer button { flex: 1; text-align: center; padding: 10px 8px; }
+  .num-grid { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .num-cell { padding: 8px 0; font-size: 12px; }
+  .score-row { flex-wrap: wrap; gap: 12px; }
+  .score-big { font-size: 36px; }
+  .result-actions { flex-wrap: wrap; }
+  .result-actions button { flex: 1 1 140px; text-align: center; }
+
+  .ctrl input[type="range"] { height: 28px; }
+  .cmp-table { font-size: 11.5px; display: block; width: 100%; overflow-x: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -643,36 +726,43 @@ html, body {
 
         <h3 class="section-heading">Mulai Belajar &amp; Simulasi</h3>
         <div class="grid-2">
-          <button class="quick-card" data-goto="simulasi" data-preset="full">
+          <button class="quick-card" data-goto="video">
             <span class="q-num">01</span>
+            <div>
+              <strong>Video Animasi Cerita Per-CPMK</strong>
+              <p>Pahami bayangan dunia nyata &amp; analoginya dulu, lalu reaksi setara, baru rumus UAS + eksperimen langsung.</p>
+            </div>
+          </button>
+          <button class="quick-card" data-goto="simulasi" data-preset="full">
+            <span class="q-num">02</span>
             <div>
               <strong>Simulasi UAS Gabungan (40 Soal · 50 Menit)</strong>
               <p>Format CBT lengkap dengan grid nomor, tandai ragu-ragu, timer hitung mundur, dan analisis skor per-CPMK.</p>
             </div>
           </button>
-          <button class="quick-card" data-goto="simulasi" data-preset="cpmk1">
-            <span class="q-num">02</span>
+          <button class="quick-card" data-goto="simulasi">
+            <span class="q-num">03</span>
             <div>
               <strong>Simulasi Per-CPMK (15 / 15 / 10 Soal)</strong>
               <p>Fokus latihan terpisah per sub-CPMK dengan Mode Ujian (timer) atau Mode Latihan (langsung cek jawaban &amp; pembahasan).</p>
             </div>
           </button>
           <button class="quick-card" data-goto="lab-kesetimbangan">
-            <span class="q-num">03</span>
+            <span class="q-num">04</span>
             <div>
               <strong>Lab Animasi Kesetimbangan &amp; Le Châtelier</strong>
               <p>Ubah suhu, volume, atau konsentrasi secara langsung dan amati pergeseran $Q$ vs $K$ serta grafik laju &amp; konsentrasi.</p>
             </div>
           </button>
           <button class="quick-card" data-goto="lab-elektrokimia">
-            <span class="q-num">04</span>
+            <span class="q-num">05</span>
             <div>
               <strong>Lab Animasi Sel Volta &amp; Korosi Tulangan</strong>
               <p>Visualisasi aliran elektron, jembatan garam, serta simulasi proteksi katodik anoda korban pada beton bertulang.</p>
             </div>
           </button>
           <button class="quick-card" data-goto="lab-lingkungan">
-            <span class="q-num">05</span>
+            <span class="q-num">06</span>
             <div>
               <strong>Lab Animasi Kimia Lingkungan &amp; Durabilitas</strong>
               <p>Simulasi uji jar koagulasi tawas, kurva kinetika $\text{BOD}(t)$, dan penetrasi karbonasi beton $x = k\sqrt{t}$.</p>
@@ -825,6 +915,7 @@ html, body {
               <button class="btn-ghost" id="eq-add-n2o4">+ Tambah $\text{N}_2\text{O}_4$</button>
               <button class="btn-ghost" id="eq-add-no2">+ Tambah $\text{NO}_2$</button>
               <button class="btn-ghost" id="eq-reset">↺ Reset</button>
+              <button class="btn-ghost" id="eq-reset">↺ Reset</button>
             </div>
             <label class="ctrl-check">
               <input type="checkbox" id="eq-cat" />
@@ -907,6 +998,10 @@ html, body {
           </div>
           <div class="card lab-controls" id="env-ctrl-jartest">
             <div class="card-kicker">DOSIS TAWAS &amp; ALKALINITAS</div>
+            <label class="ctrl">
+              <span>Alkalinitas Awal: <strong id="jar-alk-val">35 mg/L</strong></span>
+              <input type="range" id="jar-alk" min="15" max="60" step="5" value="35" />
+            </label>
             <label class="ctrl">
               <span>Alkalinitas Awal: <strong id="jar-alk-val">35 mg/L</strong></span>
               <input type="range" id="jar-alk" min="15" max="60" step="5" value="35" />
